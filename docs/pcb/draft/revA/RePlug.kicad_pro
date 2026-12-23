@@ -1,0 +1,49 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "RePlug.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "3b6032e9-484a-5aef-812c-74c3aca861cf",
+      "Host & identification"
+    ],
+    [
+      "fa47e2c4-5875-5c9a-a41a-c39a4f2c1d33",
+      "Controller"
+    ],
+    [
+      "ab551dbb-cab7-51d5-9b42-2a4b402de9a6",
+      "Switched power"
+    ],
+    [
+      "8e5940f7-dbd9-5e0b-8f1a-034e5e82c876",
+      "DUT interfaces"
+    ]
+  ],
+  "text_variables": {}
+}

@@ -1,0 +1,5 @@
+94 footprints, 83 populated, 34 candidate part numbers
+363 numbered pads, 356 distinct ref/pin matches
+59 named nets, 52 explicit NC nets
+45 reviewed signal groups match
+Four copper layers, 1.6 mm, rear J10, four NPTH centres and outline endpoints match
