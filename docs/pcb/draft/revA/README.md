@@ -2,7 +2,7 @@
 
 **Status — ready for a signal and placement review. Fabrication is blocked.** This is a Pi 4B fixture for one USB Full Speed Pico 2. Keep Rev A open until the owner decides the points below. Routing, manufacturing release and the development handoff have not started.
 
-[Four-sheet PDF](schematic.pdf) · [Board drawing](../../assembly/placement.svg) · [3D stack and cables](../../assembly/README.md) · [Sourcing](../../analysis/parts.md) · [Budget](../../analysis/cost.md)
+[Project goal](../../design/purpose.md) · [Four-sheet PDF](schematic.pdf) · [Board drawing](../../assembly/placement.svg) · [3D stack and cables](../../assembly/README.md) · [Sourcing](../../analysis/parts.md) · [Budget](../../analysis/cost.md)
 
 ## Review decisions
 
@@ -27,6 +27,8 @@ Open [RePlug.kicad_pro](RePlug.kicad_pro) with the full directory intact, using 
 See the [physical pin table](../../design/signals.md) and [power sequence](../../design/sequence.md). These are the initial engineering review findings. They do not constitute bench validation.
 
 ## Placement and Edge.Cuts findings
+
+**Pi 4B orientation correction, 2026-12-24.** The previous assembly model put the host USB lead where the RJ45 jack belongs. With the 40-pin header at the top, the right edge runs from RJ45 to blue USB 3.0 to black USB 2.0. The example now connects the black pair to J3. Check the narrow gap at RJ45 and the PoE pins under H2 first. See the [mechanical reference](../../design/mechanical.md#pi-4b-right-edge) and [right-side view](../../assembly/README.md#pi-4b-port-order). The correction changes the host model and cable path. RePlug's schematic, footprints and Edge.Cuts remain unchanged.
 
 ![Connector locations and projected height stack](../../assembly/placement.svg)
 

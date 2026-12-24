@@ -13,7 +13,7 @@ flowchart TD
   A --> I["U13 · INA226"]
   A --> S["U20 and U21"]
   M --> L["L1 · CORE_1V1"]
-  P --> J["Pi USB-A to J3 · USB_5V"]
+  P --> J["Pi USB 2.0 Type-A to J3 · USB_5V"]
   J --> T["U15 · TPS25221"]
   T --> R["K2 · contacts 4 and 5"]
   R --> B["RS2 · 20 mΩ"]
