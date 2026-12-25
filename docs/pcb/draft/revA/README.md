@@ -1,10 +1,12 @@
 # Rev A · first design review
 
-**Status — ready for a signal and placement review. Fabrication is blocked.** This is a Pi 4B fixture for one USB Full Speed Pico 2. Keep Rev A open until the owner decides the points below. Routing, manufacturing release and the development handoff have not started.
+**Status — ready for a signal and placement review. Fabrication is blocked.** This is a Pi 4B fixture for one USB Full Speed Pico 2. Keep Rev A open until the decisions below are applied. Routing, manufacturing release and the development handoff have not started.
 
 [Project goal](../../design/purpose.md) · [Four-sheet PDF](schematic.pdf) · [Board drawing](../../assembly/placement.svg) · [3D stack and cables](../../assembly/README.md) · [Sourcing](../../analysis/parts.md) · [Budget](../../analysis/cost.md)
 
 ## Review decisions
+
+**A1–A4 were decided on 25–26 December 2026.** The answers are in the [review notes](../../../review-revA.md) and are not applied to these files yet. The table below keeps the original questions.
 
 | ID | Decision for the owner | Proposed direction and consequence |
 |---|---|---|
@@ -36,7 +38,7 @@ See the [physical pin table](../../design/signals.md) and [power sequence](../..
 - **J3 fabrication blocker.** The USB4105 footprint has two physical hole-to-copper sites at 0.1944 mm against the 0.2500 mm rule. The shared pad names generate four reports. Check the [GCT drawing](https://gct.co/files/drawings/usb4105.pdf), finished hole tolerance and JLCPCB clearance. If the stack cannot support this geometry, choose another connector or a manufacturer-qualified footprint. No global rule relaxation was applied.
 - **Mechanical blockers.** J4 uses a Molex 67643-based six-pad proxy for the Samtec order code. J5 and J10 use generic Kinghelm socket proxies. Verify drill sizes, mounting tabs, mating faces, insertion depth and socket orientation. J10 presently assumes 1.02 mm finished holes. Check the upright JST latches, SWD cable access, Pi USB/Ethernet shells, PoE pins, ribbons, cooling and actual simultaneous plug clearance. No enclosure is defined.
 - **Before routing.** Move D3 as close to the J4 signal pins as practical. Optimise the U15–K2–RS2 path and Kelvin pickup. Place the regulator and bypass loops from the reference layout. Recheck L1 dot, crystal clearance and OE pull-ups. Confirm the stack-up with JLCPCB. The current positions are candidates.
-- **Before ordering.** Resolve A1–A4, match every actual package and JLC code, review the routed board, clear ERC/DRC, verify the CPL and panel rails, and obtain a fully populated quote under the [five-board ceiling](../../analysis/cost.md). Do not generate an order from this review directory.
+- **Before ordering.** Apply the A1–A4 decisions, match every actual package and JLC code, review the routed board, clear ERC/DRC, verify the CPL and panel rails, and obtain a fully populated quote under the [five-board ceiling](../../analysis/cost.md). Do not generate an order from this review directory.
 
 ## Checks captured with KiCad 10.0.8
 

@@ -107,7 +107,7 @@ The Pi's camera will watch the device under test, so its flat cable must rise st
 | J8 | Takes the front-edge space the connectors now need | Inland, around X 36.5 to 43.4, Y 32.5 to 38.0 |
 | R7, R37, R38 and C4 | Under U22's new position | Shift nearby. Keep C4 close to crystal Y2. |
 
-These areas are clear of the other large parts by calculation, with the buzzer below also placed, but the layout must be tried in KiCad. The notch also cuts the ground plane, so signals between the left and right of it must go around its inner end, above Y 35. A 5 mm notch does not leave finger room for the Pi's cable latch. Fit the camera cable before RePlug, or widen the notch if there is space.
+These areas are clear of the other large parts by calculation, with the buzzer below also placed, but the layout must be tried in KiCad. The Pi 4B port correction affects only the right edge, so the front-edge positions, the notch and the hub position do not change. The notch also cuts the ground plane, so signals between the left and right of it must go around its inner end, above Y 35. A 5 mm notch does not leave finger room for the Pi's cable latch. Fit the camera cable before RePlug, or widen the notch if there is space.
 
 The Pi's display connector, on the left edge under J3, is still covered. Nobody has asked for it to be usable.
 
@@ -130,12 +130,25 @@ The owner wants the unused RP2354A pins brought out along the right edge, beside
 
 After A1 uses GP27 and the buzzer uses GP14, 13 pins are free: GP15 to GP25, GP28 and GP29. GP28 and GP29 can also read analogue voltages.
 
-**Proposal:** one column, J12, of 16 plated holes at 2.54 mm pitch: the 13 pins, two GND and one 3.3 V. Holes hold a wire better than flat pads and also accept a pin header. The column is centred on X 63.4, from about Y 8.5 to 46.6, between the two right-hand mounting holes. There is no part to buy.
+**Proposal:** J12, 16 plated holes at 2.54 mm pitch: the 13 pins, two GND and one 3.3 V. Holes hold a wire better than flat pads and also accept a pin header. There is no part to buy.
+
+| J12 part | Holes | Centre X, mm | Centre Y, mm |
+|---|---:|---:|---|
+| Outer column | 12 | 63.40 | 18.58 to 46.52 |
+| Inner column | 4 | 60.86 | 38.90 to 46.52 |
+
+**Position corrected on 2026-12-26.** The first proposal was a single column from Y 8.5 to 46.6. It was drawn up before the [Pi 4B port correction](pcb/design/mechanical.md#pi-4b-right-edge), and its rear end does not fit:
+
+- Its first two holes sat above the Pi's PoE pins, which cover about X 59 to 64, Y 6.6 to 11.7. Those pins can carry PoE voltage, up to 57 V, if the network cable supplies it, so keep holes and wire ends away from them.
+- The same two holes crowded test pad TP2.
+- Its first four holes were beside the Ethernet socket, whose metal shell is only about 1.6 mm from the board edge and level with RePlug's top surface.
+
+The new position avoids all three. By calculation it also clears the mounting holes, J11, U23 and the proposed places for U22 and J7. The Pi outlines are scaled from Raspberry Pi's drawing, so check them on a real board.
 
 - Set the pad order during routing, and print each GPIO number beside its pad.
 - The signals are 3.3 V and connect straight to the chip, with no protection.
 - The 3.3 V pad shares regulator U4 with the controller. Set its current limit once U4's heat has been checked, and print it on the board.
-- Solder wires with RePlug off the Pi. The Pi's USB shells stand about 2.4 mm above RePlug's top surface, roughly 5 mm from this edge.
+- Solder wires with RePlug off the Pi. The Pi's USB shells stand about 2.4 mm above RePlug's top surface, roughly 5 mm from this edge. Lead wires upward or inward, and use only a vertical pin header.
 
 ### Space beside J5 for a USB dongle (requested)
 
@@ -171,7 +184,7 @@ A GPIO pin cannot supply this current, so the buzzer needs a small driver:
 - the buzzer between PI_5V and the transistor's drain
 - a 1N4148WS across the buzzer, cathode to PI_5V
 
-Every driver part is already used on the board. Using PI_5V keeps the buzzer's current off the controller's 3.3 V supply, which is also the reference for the A1 measurement. A 12 mm part fits at about X 22.5 to 35.0, Y 34.2 to 46.7, with TP7, TP8, C26 and R34 moved. The buzzer and driver add about NT$320 for five boards.
+Every driver part is already used on the board. Using PI_5V keeps the buzzer's current off the controller's 3.3 V supply, which is also the reference for the A1 measurement. A 12 mm part fits when centred at about X 29.15, Y 40.45, with TP7, TP8, C26 and R34 moved. This is 0.4 mm further right than first proposed, because the new fifth pad of J5 left only about 0.26 mm to the buzzer's body. The gap is now about 0.58 mm to that pad and 0.32 mm to U21's courtyard. The buzzer and driver add about NT$320 for five boards.
 
 ### Debug link from the Pi to the RP2354A (decided)
 
@@ -268,7 +281,7 @@ Not applied. Reference numbers are suggestions; R38 and C26 are the highest in u
 | 7 | Host | Add J9, SM04B-SRSS-TB: 1 GND, 2 PI_3V3, 3 SDA, 4 SCL | Qwiic request |
 | 8 | Host | Connect J9.3 to J10.15 (GPIO22, SDA) and J9.4 to J10.16 (GPIO23, SCL) on two new nets. Add R41 and R42, 3.9 kΩ (C413091), from them to PI_3V3 | Qwiic decision |
 | 9 | Board only | Cut the camera notch in Edge.Cuts, then move U22, J8, R7, R37, R38 and C4 | Camera request |
-| 10 | Controller | Add J12, 16 plated holes: GP15 to GP25, GP28, GP29, two GND and one CTRL_3V3. Not a purchased part. | GPIO pad request |
+| 10 | Controller | Add J12, 16 plated holes in columns of 12 and 4: GP15 to GP25, GP28, GP29, two GND and one CTRL_3V3. Not a purchased part. | GPIO pad request |
 | 11 | Host | Change J5 to the 5-pin PM254-1-05-W-8.5 (C2897387), keeping pins 1 to 4 and marking pin 5 as not connected. Keep the front edge clear from J5 to X 27. | Dongle request |
 | 12 | Controller | Add BZ1, CEM-1203(42) (C3812098), Q3 AO3400A (C20917), D9 1N4148WS (C60580), R43 1 kΩ and R44 10 kΩ, driven by U7 pin 18 (GP14). Move TP7, TP8, C26 and R34. | Buzzer request |
 | 13 | Host and Controller | Connect J10.18 (GPIO24) to SWDIO and J10.22 (GPIO25) to SWCLK, in parallel with J11 | Debug link |

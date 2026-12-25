@@ -10,7 +10,7 @@ A developer asks a coding agent to fix a Pico 2 startup failure and prove the fi
 
 ## Where Rev A stands
 
-**Hardware review only.** Rev A proposes one RP2354A-controlled channel and a Pico 2 fixture. The PCB is unrouted. Four J3 clearance errors, connector proxies and fixture checks block fabrication. No automated run, confirmed cold start or hands-off recovery has been demonstrated. A1–A4 remain open.
+**Hardware review only.** Rev A proposes one RP2354A-controlled channel and a Pico 2 fixture. The PCB is unrouted. Four J3 clearance errors, connector proxies and fixture checks block fabrication. No automated run, confirmed cold start or hands-off recovery has been demonstrated. A1–A4 were decided on 25–26 December 2026, but the resulting changes are not in the schematic or PCB yet. See the review notes in [English](docs/review-revA.md) or [繁體中文](docs/review-revA.zh-TW.md).
 
 [Review questions and checks](docs/pcb/draft/revA/README.md) · [Schematic PDF](docs/pcb/draft/revA/schematic.pdf) · [Placement and dimensions](docs/pcb/assembly/placement.svg) · [KiCad project](docs/pcb/draft/revA/RePlug.kicad_pro)
 

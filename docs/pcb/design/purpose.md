@@ -29,6 +29,6 @@ The result should identify the source revision, image, target and test settings,
 | RP2354A on RePlug | Control one DUT power path, switch USB and UART, sink RUN and BOOTSEL and read the shunt independently of DUT firmware. | Schematic and unrouted placement only. Firmware and electrical validation are pending. |
 | Pico 2 and fixture | Make repeatable contact without manual soldering, including the TP6 boot contact. | Concept only. The 5 V monitor cannot prove loss of Pico 3V3. |
 
-The acceptance test for a future revision is an observed hands-off run that includes a deliberately unresponsive target. A missing measurement, unsafe condition or failed recovery must be visible in the result. [A1–A4](../draft/revA/README.md#review-decisions) remain open, including rail sensing, connector keying, cable access and the TP6 fixture. This scenario does not select a solution for them.
+The acceptance test for a future revision is an observed hands-off run that includes a deliberately unresponsive target. A missing measurement, unsafe condition or failed recovery must be visible in the result. [A1–A4](../draft/revA/README.md#review-decisions) cover rail sensing, connector keying, cable access and the TP6 fixture. They have been [decided](../../review-revA.md) but not yet applied to the design.
 
 [Power design](power.md) · [Sequence](sequence.md) · [Cable plan](../../assembly/README.md)
