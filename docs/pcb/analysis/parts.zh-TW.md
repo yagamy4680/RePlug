@@ -1,44 +1,57 @@
 [English](parts.md)
 
-# Rev A 候選採購清單
+# Draft B · 上件候選表
 
-每片 83 個上件位置，34 種候選料號。所有板載元件都要由 JLCPCB 採購並焊接，含背面 J10 和通孔件。同料號另有 DigiKey 供應時優先保留。價格與庫存為上一輪 2026-12-23 快照。破折號代表本輪新增候選，只查核型號與網頁，費用併入阻容預留。全表都未鎖料。五片數量未計損耗與最低訂購量。
+[審查 CSV](../draft/revB/parts-review.csv) · [成本估算](cost.zh-TW.md) · [Draft A 紀錄](https://github.com/yagamy4680/RePlug/blob/a0fe09c1a6aa1e71ca68ae0a5b7d7ef5f4bb07a8/docs/pcb/analysis/parts.zh-TW.md)
 
-| 位置 | 圖面值 | 採購型號 | JLCPCB | 單片 | 五片 | 單價 USD | 快照庫存 |
-|---|---|---|---|---:|---:|---:|---:|
-| U7 | · | RP2354A | [C41378174](https://jlcpcb.com/partdetail/Raspberry_Pi-RP2354A/C41378174) | 1 | 5 | 1.2420 | 3841 |
-| L1 | 3u3 | AOTA-B201610S3R3-101-T | [C42411119](https://jlcpcb.com/partdetail/AbraconLLC-AOTA_B201610S3R3_101T/C42411119) | 1 | 5 | 0.3513 | 7034 |
-| U4 | · | AP2112K-3.3TRG1 | [C51118](https://jlcpcb.com/partdetail/DiodesIncorporated-AP2112K_33TRG1/C51118) | 1 | 5 | 0.1658 | 8807 |
-| Y2 | 12MHz / 10pF | ABM8-272-T3 | [C20625731](https://jlcpcb.com/partdetail/AbraconLLC-ABM8_272T3/C20625731) | 1 | 5 | 0.3941 | 5331 |
-| U9 | · | CAT24C32WI-GT3 | [C81193](https://jlcpcb.com/partdetail/onsemi-CAT24C32WIGT3/C81193) | 1 | 5 | 0.3230 | 8414 |
-| J10 | · | KH-2.54FH-2X20P-H8.5 | [C22440842](https://jlcpcb.com/partdetail/24088874-KH_2_54FH_2X20P_H85/C22440842) | 1 | 5 | 0.4281 | 504 |
-| J3 | · | USB4105-GF-A-120 | [C5184243](https://jlcpcb.com/partdetail/USB4105-GF-A-120/C5184243) | 1 | 5 | 1.0629 | 3443 |
-| J4 | · | USB-A-S-F-B-TH | [C3197723](https://jlcpcb.com/partdetail/Samtec-USB_A_S_F_BTH/C3197723) | 1 | 5 | 1.0695 | 89 |
-| J5 | · | KH-2.54FH90-1X4P-H8.5 | [C2932680](https://jlcpcb.com/partdetail/3278201-KH_2_54FH90_1X4P_H85/C2932680) | 1 | 5 | 0.1153 | 226 |
-| J6, J7 | · | BM04B-SRSS-TB(LF)(SN) | [C160390](https://jlcpcb.com/partdetail/C160390) | 2 | 10 | 0.2815 | 4607 |
-| J8 | · | B2B-PH-K-S(LF)(SN) | [C131337](https://jlcpcb.com/partdetail/JST-B2B_PH_K_S_LF_SN/C131337) | 1 | 5 | 0.0311 | 413732 |
-| J11 | · | BM03B-SRSS-TB(LF)(SN) | [C160389](https://jlcpcb.com/partdetail/171769-BM03B_SRSS_TB_LF_SN/C160389) | 1 | 5 | 0.2071 | 9487 |
-| U13 | · | INA226AIDGST | [C2653870](https://jlcpcb.com/partdetail/TexasInstruments-INA226AIDGST/C2653870) | 1 | 5 | 0.9278 | 359 |
-| RS2 | 20m / 1% | RL2512FK-070R02L | [C326611](https://jlcpcb.com/partdetail/YAGEO-RL2512FK070R02L/C326611) | 1 | 5 | 0.1239 | 3494 |
-| U15 | · | TPS25221DBVR | [C470965](https://jlcpcb.com/partdetail/TexasInstruments-TPS25221DBVR/C470965) | 1 | 5 | 0.2545 | 2995 |
-| K2 | · | G6S-2F DC5 | [C16707](https://jlcpcb.com/partdetail/OmronElectronics-G6S_2FDC5/C16707) | 1 | 5 | 1.3641 | 4305 |
-| Q2 | · | AO3400A | [C20917](https://jlcpcb.com/partdetail/AO3400A/C20917) | 1 | 5 | 0.0780 | 1273299 |
-| D8 | · | 1N4148WS-7-F | [C60580](https://jlcpcb.com/partdetail/DiodesIncorporated-1N4148WS_7F/C60580) | 1 | 5 | 0.0326 | 480701 |
-| U20, U21 | · | FSUSB42MUX | [C11355](https://jlcpcb.com/partdetail/onsemi-FSUSB42MUX/C11355) | 2 | 10 | 0.2756 | 40455 |
-| U22, U23 | · | LTV-817S-TA1 | [C125121](https://jlcpcb.com/partdetail/LiteOn-LTV_817STA1/C125121) | 2 | 10 | 0.0961 | 5000 |
-| D2, D3 | · | USBLC6-2SC6 | [C7519](https://jlcpcb.com/partdetail/C7519) | 2 | 10 | 0.1614 | 41068 |
-| D4, D5, D6 | · | LTST-C190TBKT | [C125096](https://jlcpcb.com/partdetail/LiteOn-LTSTC190TBKT/C125096) | 3 | 15 | 0.0293 | 51099 |
-| R12, R5, R7, R21, R22, R24, R27, R36, R38 | 10k | 0402WGF1002TCE | [C25744](https://jlcpcb.com/partdetail/C25744) | 9 | 45 | — | — |
-| R13, R15, R4, R6, R23, R28 | 1k | 0402WGF1001TCE | [C11702](https://jlcpcb.com/partdetail/C11702) | 6 | 30 | — | — |
-| R29, R30 | 100k | 0402WGF1003TCE | [C25741](https://jlcpcb.com/partdetail/0402WGF1003TCE/C25741) | 2 | 10 | — | — |
-| R14, R35, R37 | 330 | 0402WGF3300TCE | [C25104](https://jlcpcb.com/partdetail/0402WGF3300TCE/C25104) | 3 | 15 | — | — |
-| R3 | 33 | 0402WGF330JTCE | [C25105](https://jlcpcb.com/partdetail/0402WGF330JTCE/C25105) | 1 | 5 | — | — |
-| R31, R32 | 5k1 | 0402WGF5101TCE | [C25905](https://jlcpcb.com/partdetail/C25905) | 2 | 10 | — | — |
-| R10, R11, R25, R26, R33, R34 | 3k9 | ERJ2RKF3901X | [C413091](https://jlcpcb.com/partdetail/PANASONIC-ERJ2RKF3901X/C413091) | 6 | 30 | — | — |
-| R20 | 150k | RC0402FR-7W150KL | [C5859444](https://jlcpcb.com/partdetail/YAGEO-RC0402FR7W150KL/C5859444) | 1 | 5 | — | — |
-| C1, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C23, C24, C25, C26 | 100n | CL05B104KO5NNNC | [C1525](https://jlcpcb.com/partdetail/C1525) | 16 | 80 | — | — |
-| C21, C22 | 1u | CL05A105KA5NQNC | [C52923](https://jlcpcb.com/partdetail/C52923) | 2 | 10 | — | — |
-| C2, C5, C6, C7, C9 | 4u7 | CL05A475KP5NRNC | [C368809](https://jlcpcb.com/partdetail/342854-CL05A475KP5NRNC/C368809) | 5 | 25 | — | — |
-| C3, C4 | 15p | GJM1555C1H150JB01D | [C88877](https://jlcpcb.com/partdetail/MurataElectronics-GJM1555C1H150JB01D/C88877) | 2 | 10 | — | — |
+每片 126 件，41 個候選料號。板上全部零件由 JLCPCB 採購及組裝，含背面 J10、BZ1 與所有接頭。J12 設計為裸孔，不要求自行焊接。優先選國際通路也有的料件。缺料時請 JLCPCB 依相同原廠料號代採，不接受缺件交貨。
 
-圖面值與型號相同時用 · 表示。C6、C7、C9 的有效電容量與偏壓降額、L1 點記和所有替代封裝仍需核實。TP 與 H 沒有採購件。外接線、支柱、Pico 2 底座與探針需另備。禁止直接拿本表上傳生產。
+試算基礎來自 12 月 23 日評估和 24～26 日審查。中點表示與 MPN 相同，破折號表示合併預留。候選代碼包括依目錄配對的 C138021、C114760 與 C93947，仍須確認 JLCPCB 可代採上件。沒有保留庫存，沒有逐項核實雙通路、耗損或最低購買量。僅供審查，不能直接送廠。
+
+| 位號 | 值 | 原廠料號 | JLCPCB | 每片 | 五片 | 美元單價 |
+|---|---|---|---|---:|---:|---:|
+| U7 | · | RP2354A | [C41378174](https://jlcpcb.com/partdetail/Raspberry_Pi-RP2354A/C41378174) | 1 | 5 | 1.2420 |
+| L1 | 3u3 | AOTA-B201610S3R3-101-T | [C42411119](https://jlcpcb.com/partdetail/AbraconLLC-AOTA_B201610S3R3_101T/C42411119) | 1 | 5 | 0.3513 |
+| U4, U25 | · | AP2112K-3.3TRG1 | [C51118](https://jlcpcb.com/partdetail/DiodesIncorporated-AP2112K_33TRG1/C51118) | 2 | 10 | 0.1658 |
+| Y2 | 12MHz / 10pF | ABM8-272-T3 | [C20625731](https://jlcpcb.com/partdetail/AbraconLLC-ABM8_272T3/C20625731) | 1 | 5 | 0.3941 |
+| U9 | · | CAT24C32WI-GT3 | [C81193](https://jlcpcb.com/partdetail/onsemi-CAT24C32WIGT3/C81193) | 1 | 5 | 0.3230 |
+| J10 | · | KH-2.54FH-2X20P-H8.5 | [C22440842](https://jlcpcb.com/partdetail/24088874-KH_2_54FH_2X20P_H85/C22440842) | 1 | 5 | 0.4281 |
+| J3 | · | USB4105-GF-A-060 | [C3025063](https://jlcpcb.com/partdetail/C3025063) | 1 | 5 | 1.4600 |
+| J4 | · | USB-A-S-F-B-TH | [C3197723](https://jlcpcb.com/partdetail/Samtec-USB_A_S_F_BTH/C3197723) | 1 | 5 | 1.0695 |
+| J5 | · | PM254-1-05-W-8.5 | [C2897387](https://jlcpcb.com/partdetail/C2897387) | 1 | 5 | 0.1342 |
+| J6, J7, J9 | · | SM04B-SRSS-TB(LF)(SN) | [C160404](https://jlcpcb.com/partdetail/C160404) | 3 | 15 | 0.2272 |
+| J8 | · | B2B-PH-K-S(LF)(SN) | [C131337](https://jlcpcb.com/partdetail/JST-B2B_PH_K_S_LF_SN/C131337) | 1 | 5 | 0.0311 |
+| J11 | · | BM03B-SRSS-TB(LF)(SN) | [C160389](https://jlcpcb.com/partdetail/171769-BM03B_SRSS_TB_LF_SN/C160389) | 1 | 5 | 0.2071 |
+| U13 | · | INA226AIDGST | [C2653870](https://jlcpcb.com/partdetail/TexasInstruments-INA226AIDGST/C2653870) | 1 | 5 | 0.9278 |
+| RS2 | 20m / 1% | RL2512FK-070R02L | [C326611](https://jlcpcb.com/partdetail/YAGEO-RL2512FK070R02L/C326611) | 1 | 5 | 0.1239 |
+| U15 | · | TPS25221DBVR | [C470965](https://jlcpcb.com/partdetail/TexasInstruments-TPS25221DBVR/C470965) | 1 | 5 | 0.2545 |
+| K2 | · | G6S-2F DC5 | [C16707](https://jlcpcb.com/partdetail/OmronElectronics-G6S_2FDC5/C16707) | 1 | 5 | 1.3641 |
+| Q2, Q3 | · | AO3400A | [C20917](https://jlcpcb.com/partdetail/AO3400A/C20917) | 2 | 10 | 0.0780 |
+| D8, D9 | · | 1N4148WS-7-F | [C60580](https://jlcpcb.com/partdetail/DiodesIncorporated-1N4148WS_7F/C60580) | 2 | 10 | 0.0326 |
+| U20, U21 | · | FSUSB42MUX | [C11355](https://jlcpcb.com/partdetail/onsemi-FSUSB42MUX/C11355) | 2 | 10 | 0.2756 |
+| U22, U23 | · | LTV-817S-TA1 | [C125121](https://jlcpcb.com/partdetail/LiteOn-LTV_817STA1/C125121) | 2 | 10 | 0.0961 |
+| D2, D3 | · | USBLC6-2SC6 | [C7519](https://jlcpcb.com/partdetail/C7519) | 2 | 10 | 0.1614 |
+| D4, D5, D6 | · | LTST-C190TBKT | [C125096](https://jlcpcb.com/partdetail/LiteOn-LTSTC190TBKT/C125096) | 3 | 15 | 0.0293 |
+| R5, R7, R12, R21, R22, R24, R27, R36, R38, R44, R50, R53, R55, R56, R57, R58 | 10k | RC0402FR-0710KL | [C60490](https://jlcpcb.com/partdetail/C60490) | 16 | 80 | — |
+| R4, R6, R13, R15, R23, R28, R43 | 1k | RC0402FR-071KL | [C106235](https://jlcpcb.com/partdetail/C106235) | 7 | 35 | — |
+| R29, R30, R39, R40, R48, R49, R51, R52, R54 | 100k | RC0402FR-07100KL | [C60491](https://jlcpcb.com/partdetail/C60491) | 9 | 45 | — |
+| R14, R35, R37 | 330 | RC0402FR-07330RL | [C105875](https://jlcpcb.com/partdetail/C105875) | 3 | 15 | — |
+| R3 | 33 | RC0402FR-0733RL | [C138002](https://jlcpcb.com/partdetail/C138002) | 1 | 5 | — |
+| R31, R32 | 5k1 | RC0402FR-075K1L | [C105872](https://jlcpcb.com/partdetail/C105872) | 2 | 10 | — |
+| R10, R11, R25, R26, R33, R34, R41, R42 | 3k9 | ERJ2RKF3901X | [C413091](https://jlcpcb.com/partdetail/PANASONIC-ERJ2RKF3901X/C413091) | 8 | 40 | — |
+| R20 | 150k | RC0402FR-07150KL | [C93947](https://jlcpcb.com/partdetail/C93947) | 1 | 5 | — |
+| C1, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C23, C24, C25, C26, C27, C30, C31, C32, C33, C34, C35, C37, C38 | 100n | CL05B104KO5NNNC | [C1525](https://jlcpcb.com/partdetail/C1525) | 25 | 125 | — |
+| C21, C22, C36, C39 | 1u | CL05A105KA5NQNC | [C52923](https://jlcpcb.com/partdetail/C52923) | 4 | 20 | — |
+| C2, C5, C6, C7, C9, C40, C41 | 4u7 | CL05A475KP5NRNC | [C368809](https://jlcpcb.com/partdetail/342854-CL05A475KP5NRNC/C368809) | 7 | 35 | — |
+| C3, C4 | 15p | GJM1555C1H150JB01D | [C88877](https://jlcpcb.com/partdetail/MurataElectronics-GJM1555C1H150JB01D/C88877) | 2 | 10 | — |
+| BZ1 | · | CEM-1203(42) | [C3812098](https://jlcpcb.com/partdetail/C3812098) | 1 | 5 | 1.3600 |
+| R59 | 18 | RC1206FR-0718RL | [C137378](https://jlcpcb.com/partdetail/C137378) | 1 | 5 | — |
+| U24 | · | USB2514BI-AEZG-TR | [C58940](https://jlcpcb.com/partdetail/C58940) | 1 | 5 | 2.1600 |
+| Y3 | 24MHz / 18pF | ABM8G-24.000MHZ-18-D2Y-T | [C596911](https://jlcpcb.com/partdetail/C596911) | 1 | 5 | — |
+| R45, R46 | 27 | RC0402FR-0727RL | [C138021](https://jlcpcb.com/partdetail/C138021) | 2 | 10 | — |
+| R47 | 12k | RC0402FR-0712KL | [C114760](https://jlcpcb.com/partdetail/C114760) | 1 | 5 | — |
+| C28, C29 | 27p | GRM1555C1E270JA01D | [C710837](https://jlcpcb.com/partdetail/C710837) | 2 | 10 | — |
+
+J10 保留 Kinghelm，J5 採 HCTL。第二來源分別評估 Sullins PPPC202LFBN-RC、PPTC051LGBN-RC，替換前先比對圖面。核對 J4 庫存、J3 固定腳、J5 插入深度、U24 裸焊盤、晶體負載及陶瓷電容有效值。三個前緣座均須為 SM04B 側插。蜂鳴器需確認極性與實際音量。表內不含外接線、受測治具、Pi 或 Pico。
+
+[JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price) · [JLCPCB Global Sourcing](https://jlcpcb.com/features/global-sourcing-parts) · [JST C160404](https://jlcpcb.com/partdetail/Jst-SM04B_SRSS_TB_LF_SN/C160404) · [USB2514Bi](https://jlcpcb.com/partdetail/MicrochipTech-USB2514BI_AEZGTR/C58940) · [CEM-1203(42)](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CEM-1203-42/412412)

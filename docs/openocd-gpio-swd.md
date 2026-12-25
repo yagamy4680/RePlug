@@ -2,7 +2,7 @@
 
 A Raspberry Pi 4 can flash and debug the RP2354A on RePlug, or a Pico 2, with OpenOCD and two GPIO pins. No debug probe is needed.
 
-**Status, 2026-12-26:** this method has not been tried on RePlug, which has not been built. Rev A does not yet connect these pins to the RP2354A; the change is proposed in the [Rev A review notes](review-revA.md). The controller firmware is only a tested state machine so far, so it needs a Pico SDK project before there is a `replug.elf` to flash.
+**Status, 2026-12-26:** this method has not been tried on RePlug, which has not been built. The [Draft B schematic](pcb/draft/revB/schematic.pdf) connects the GPIOs directly to U7 and J11. Rev A lacks these connections. Disconnect J11 before Pi-driven SWD. Turn the DUT off before halting U7 because a halted CPU can leave an output asserted. A standalone Pico 2 trial uses a separate Pi setup with RePlug removed. The controller firmware is only a tested state machine so far, so it needs a Pico SDK project before there is a `replug.elf` to flash.
 
 ## Wiring
 

@@ -1,15 +1,16 @@
 [繁體中文](iterations.zh-TW.md)
 
-# How the design reached Rev A
+# How the design reached Draft B
 
-The early feasibility files also used the name Rev A. Here, **Rev A** means only the netlisted [KiCad project](../draft/revA/README.md). These are decision records from the 23 December 2026 studies. The amounts are planning estimates with different inclusions.
+The early feasibility files also used the name Rev A. Here, **Rev A** means only the netlisted [KiCad project](../draft/revA/README.md). This history covers the feasibility work of 23 December 2026 and the design review through 26 December. The amounts are planning estimates with different inclusions.
 
 | Study | Findings | Disposition |
 |---|---|---|
 | 85 × 56 mm integrated Pi power | 12 V input, two buck stages, Pi supply output, USB hub and three INA226 channels. Front envelope occupancy was 68.2%. The Pi supply connector conflicted with the lower left fixing area. A later cost reduction still placed the integrated option at about NT$10,500–10,900 for five. | Dropped for this build. No barrel jack, Pi power output or 3.3 V AUX. |
 | 65 × 55 mm, RP2040 and one Pico 2 | Keep one shunt, one DUT and a Pi-powered controller. Estimates were NT$6,797 with three user-fitted parts, NT$5,898 with 15 and NT$5,616 with 16. | All three assembly routes require soldering by the owner. Preserve the smaller board and switching architecture only. |
-| RP2354A, full assembly | 7 × 7 mm QFN60 with 2 MiB in-package flash. Dropping U8 frees the external flash area for SWD access and core regulator components. The fit study reserved 134 objects, including 98 generic passives. It found four J3 drill clearances. | Current baseline. Rebuild the circuit around the new pinout and internal buck. |
-| First electrical review | 94 footprints including four holes and seven test pads. 83 parts use 34 candidate order codes. The earlier J4 envelope now carries pins in a proxy footprint. | [Inspect the open issues](../draft/revA/README.md) before layout work. |
+| RP2354A, full assembly | 7 × 7 mm QFN60 with 2 MiB in-package flash. Dropping U8 frees the external flash area for SWD access and core regulator components. The fit study reserved 134 objects, including 98 generic passives. It found four J3 drill clearances. | Adopted the new pinout and internal buck. |
+| First electrical review | 94 footprints including four holes and seven test pads. 83 parts use 34 candidate order codes. The earlier J4 envelope now carries pins in a proxy footprint. | [Draft A](../draft/revA/README.md) raised four decisions. The [review](../../review-revA.md) settled them. |
+| Draft B | Restores two USB paths with one upstream cable, adds independent 3V3 evidence, camera access, GPIO SWD, sound and Qwiic. 126 fitted parts. | [Current review](../draft/revB/README.md). Raised budget, no routing or release. |
 
 ## Decisions driven by procurement
 

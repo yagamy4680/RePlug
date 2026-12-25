@@ -7,6 +7,10 @@ flowchart TD
   P["Pi 4B · USB-C PSU"] --> H["J10 · 5 V"]
   P --> E["J10 · 3.3 V"]
   E --> ID["U9 · ID EEPROM"]
+  E --> J9["J9 · Qwiic"]
+  H --> U25["U25 · HUB_3V3"]
+  U25 --> U24["U24 · USB2514Bi"]
+  H --> BZ["R59 → BZ1 → Q3"]
   H --> A["U4 · CTRL_3V3"]
   H --> C["K2 coil · Q2 and D8"]
   A --> M["U7 · RP2354A"]
@@ -25,7 +29,7 @@ flowchart TD
   I -. "VBUS" .-> D
 ~~~
 
-**P1 · One supply chain for the DUT.** The Pi runs from its own USB-C adapter. Do not bridge J10 5 V and J3 VBUS on this board. Grounds and cable shields share GND. Only the J3 path feeds the load. J4 and J8 share the same switch and shunt. Leave J8 empty for the Pico 2. J3 is a captive bench connection to the same Pi, with separate 5.1 kΩ Rd resistors and no PD or source role. This arrangement is for a known Full Speed fixture. No USB or HAT compliance is asserted.
+**P1 · One supply chain for the DUT.** The Pi runs from its own USB-C adapter. Do not bridge J10 5 V and J3 VBUS on this board. Grounds and cable shields share GND. Only the J3 path feeds the load. J4 and J8 share the same switch and shunt. Leave J8 empty for the Pico 2. J3 is a captive bench connection to the same Pi, with separate 5.1 kΩ Rd resistors and no PD or source role. The upstream hub link can operate at High Speed (480 Mbit/s). The two intended endpoints are Full Speed (12 Mbit/s). No USB or HAT compliance is asserted.
 
 **P2 · Enable sequence.** U15 pin 3 has a 10 kΩ pull-down. Q2 has a gate pull-down. K2 is the non-latching 5 V G6S-2F, with 1 positive and 12 switched to ground. D8 cathode goes to PI_5V. Use COM 4 to NO 5 only. Leave 3 and the second pole open. Check coil polarity and release with the flyback diode fitted. A controller reset requests both devices off together. The software sequence cannot be guaranteed on abrupt power loss.
 
@@ -38,3 +42,20 @@ U13 at 0x40 reads the supply side on pin 10 and DUT side on pins 9 and 8. At 0.5
 **P5 · Four-layer intent.** L1 signal and parts, L2 uninterrupted reference, L3 power distribution and slow signals, L4 service signals and ground. Obtain the actual stack-up before calculating 90 Ω differential geometry. Keep D2 and D3 inline, no T stubs or plane cuts, and route away from LX. Confirm reverse current into J3, rail discharge, UART and SWD leakage on the bench.
 
 [Hardware design guide](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf) · [TPS25221 §§9.5 and 10](https://www.ti.com/lit/ds/symlink/tps25221.pdf) · [INA226](https://www.ti.com/lit/ds/symlink/ina226.pdf) · [G6S drawing, page 6](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6s.pdf) · [AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf)
+
+## Draft B · Hub and sensing
+
+U25 is a second AP2112K, fed by J10. Microchip's high-speed configured figures for USB2514Bi give 85 mA maximum base plus 25 mA for the second active port. At 110 mA the extra regulator dissipates about 0.187 W at 5.0 V or 0.215 W at 5.25 V. At the same 5 V, sharing U4 would add that dissipation beside the controller. Keep U25 separate for this draft. Measure both regulators during sustained transfers in a fanless stack. Check output capacitance under bias and allow for the Pi, camera, sensor, K2, BZ1 and other USB loads. The 110 mA figure covers only the hub IC.
+
+| Element | Draft value and intent |
+|---|---|
+| VBUS and reset | R48/R49 are a separate 100 kΩ divider for U24.27. R50/C39 use 10 kΩ and 1 µF on RESET_N per checklist Fig. 7-1. Verify ramp, quick restart and ≥1 µs low after supplies stabilise. Use a supervisor if reset is marginal. |
+| Straps | R51/R52 pull CFG0/1 down at 100 kΩ. R53 pulls NR0 high at 10 kΩ per checklist §8. R54 pulls NR1 low at 100 kΩ. NR1:0 = 01 marks P1 fixed. Check NR0 against the data sheet's generic 47–100 kΩ table. R55–R58 pull each P3/P4 line high at 10 kΩ per DS00001692E. The hardware checklist also allows a direct 3.3 V tie for unused ports. Use the resistor option for individual inspection. PRTPWR open, OCS internal pull-ups. |
+| Timing | Y3 is 24 MHz with CL = 18 pF. C28/C29 use 27 pF as a starting estimate with 9 pF pin and trace parasitic per side. Measure startup and frequency. R47 is 12 kΩ, 1% to ground. |
+| Bypass | C30–35 at the six supply pins, C36 shared 1 µF. C37/C38 are separate 100 nF CRFILT and PLLFILT capacitors. Ground pin 11 and exposed pad 37. |
+| Buzzer | Q3 switches at 2048 Hz, initially 50% duty, short tones. PI_5V can exceed the sounder's 5 V operating limit. R59 18 Ω, 1206 limits current, D9 clamps reverse voltage. Test the actual differential waveform, temperature and sound before fixing the value. |
+| ADC | GP27 reads half of J7.3. At 3.3 V, 16.5 µA passes through the divider. The 50 kΩ equivalent and 100 nF give τ = 5 ms with a driven input, about 10 ms with an open lead. Compare GP26 and GP27 to scope traces, including channel switching, leakage and load removal. |
+
+**Bench power limitation.** U24 declares self-power, but J4 uses switched upstream VBUS. PRTPWR2 cannot remove that supply and OCS2 does not report a local trip. J3 inrush must include the switched branch if it comes up early. Keep the DUT off until the hub is ready. Verify the upstream allowance, actual cable drop and unconfigured current separately. The existing model's 350 mA ceiling cannot enforce a 100 mA pre-configuration allowance. Use the fixed Pi fixture only. Revisit power switching and descriptors before any wider use.
+
+[USB251xB/xBi, DS00001692E](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/USB251xB-xBi-Data-Sheet-DS00001692.pdf) · [USB2514B checklist, DS00004541A](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DesignChecklist/USB2512B-Hardware-Design-Checklist-00004541.pdf) · [RP2350 family](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf) · [GPIO overlays](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)

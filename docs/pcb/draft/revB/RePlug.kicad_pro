@@ -1,0 +1,57 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "RePlug.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "a2dfb690-fd86-58ae-a21a-49416cdb8ba3",
+      "Host & identification"
+    ],
+    [
+      "4b897b5c-9f98-5f33-9121-e13c0f44c821",
+      "Controller"
+    ],
+    [
+      "b967c507-3e8c-5f6a-adcb-8fe827c70866",
+      "Switched power"
+    ],
+    [
+      "28fe042a-d96a-523a-8ca7-47d54093a2af",
+      "DUT interfaces"
+    ],
+    [
+      "1ab0164b-a472-5a58-bb4d-25e22c652ac3",
+      "USB hub"
+    ],
+    [
+      "cb6a4005-baa7-5e5b-af4d-23dcc9387ea7",
+      "Sensing and expansion"
+    ]
+  ],
+  "text_variables": {}
+}
