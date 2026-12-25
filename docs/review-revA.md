@@ -24,7 +24,8 @@ Last updated: 2026-12-26. Review of the unrouted Rev A in [docs/pcb/draft/revA](
 | USB hub | **Decided 2026-12-26:** one port to the RP2354A, one to the Pico 2 |
 | Parts sourcing | **Preference set 2026-12-26:** parts sold by both JLCPCB and a global distributor |
 | J3, J4, J5, J10 footprints | Checked. Hole patterns match; small corrections proposed |
-| Cost | About NT$10,600 for five boards with factory fixtures and everything above, about NT$1,600 over the ceiling. An estimate |
+| Cost | About NT$10,600 for five boards with factory fixtures and everything above. An estimate |
+| Budget | **Decided 2026-12-26:** raised above the original NT$9,000 ceiling, so nothing is dropped. No new ceiling has been set |
 
 ## Board decisions
 
@@ -318,8 +319,9 @@ Not verified:
 
 Prices and stock are from 2026-12-24. Details: [five-board cost recheck](https://claude.ai/artifact/En5T1bmgLeEHKfxEdXBL4c). It predates every change in this review, and remains an estimate until JLCPCB quotes a routed board.
 
-- Five boards delivered with factory fixtures: about NT$9,501 against the NT$9,000 ceiling. With one cradle and one cable set: about NT$11,150.
+- Five boards delivered with factory fixtures: about NT$9,501, against the original NT$9,000 ceiling. With one cradle and one cable set: about NT$11,150.
 - Changes since then add about NT$1,090: hub NT$830, buzzer NT$320 and side-entry connectors NT$21, less about NT$80 for J3. That makes about **NT$10,600** for the boards, or about **NT$12,250** with one cradle and cables.
+- **Budget, decided 2026-12-26:** the owner agreed to go above NT$9,000 and keep every feature. No new ceiling was given, so confirm the total against JLCPCB's quotation before ordering.
 - Largest possible saving: about NT$1,772, if JLCPCB can fit J10, the only part on the back, without double-sided pricing or a fixture. Ask before routing.
 - **R20 and J3** need different parts. See the sourcing rule above. TYPE-C-31-M-12 is cheaper than the GCT part but was dropped, because it was suggested only from JLCPCB.
 - **J4** has only 87 available, with no in-stock alternative found.
@@ -328,4 +330,3 @@ Prices and stock are from 2026-12-24. Details: [five-board cost recheck](https:/
 
 1. Which of the connector corrections to accept.
 2. The cradle design.
-3. Whether to raise the NT$9,000 ceiling or drop something.

@@ -2,7 +2,9 @@
 
 # First five boards · cost gate
 
-**NT$9,000 total ceiling.** Five identical 65 × 55 mm finished boards, 1.6 mm FR-4, four copper layers, full JLCPCB assembly including J10 on the back. Model Standard double-sided handling until the factory quotes the rear through-hole operation. Allow rails or a panel to meet the line's minimum size and request fiducials, separation and inspection in the quote.
+**Budget update, 2026-12-26:** the owner raised the budget above NT$9,000 and has not set a new ceiling. The model below covers Rev A as drawn, under the original ceiling. For the reviewed changes, see the [review notes](../../review-revA.md#cost-and-sourcing).
+
+**Original NT$9,000 total ceiling.** Five identical 65 × 55 mm finished boards, 1.6 mm FR-4, four copper layers, full JLCPCB assembly including J10 on the back. Model Standard double-sided handling until the factory quotes the rear through-hole operation. Allow rails or a panel to meet the line's minimum size and request fiducials, separation and inspection in the quote.
 
 | Assembly allowance | Basis for five | USD |
 |---|---|---:|

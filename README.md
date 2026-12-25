@@ -25,7 +25,7 @@ With the Pi's 40-pin header at the top, the right edge runs from **RJ45** to **b
 | Purpose and ideal workflow | [What success looks like](docs/pcb/design/purpose.md) | [最終目的與使用情境](docs/pcb/design/purpose.zh-TW.md) |
 | Design history | [Iterations](docs/pcb/analysis/iterations.md) | [歷次評估](docs/pcb/analysis/iterations.zh-TW.md) |
 | Sourcing | [JLCPCB candidates](docs/pcb/analysis/parts.md) | [候選料號](docs/pcb/analysis/parts.zh-TW.md) |
-| Five-unit estimate | [Cost model](docs/pcb/analysis/cost.md) | [成本上限](docs/pcb/analysis/cost.zh-TW.md) |
+| Five-unit estimate | [Cost model](docs/pcb/analysis/cost.md) | [成本估算](docs/pcb/analysis/cost.zh-TW.md) |
 | Schematic | [Signal and pin map](docs/pcb/design/signals.md) | [訊號與接腳](docs/pcb/design/signals.zh-TW.md) |
 | Power | [Domains and protection](docs/pcb/design/power.md) | [供電與保護](docs/pcb/design/power.zh-TW.md) |
 | Behaviour | [State machine](docs/pcb/design/sequence.md) | [狀態機](docs/pcb/design/sequence.zh-TW.md) |
@@ -44,4 +44,4 @@ With the Pi's 40-pin header at the top, the right edge runs from **RJ45** to **b
 
 ## Build assumptions
 
-65 × 55 mm, four layers, 1.6 mm FR-4. JLCPCB must source and assemble every board component, including rear J10 and through-hole connectors. Five boards have a hard ceiling of NT$9,000. The estimate is NT$8,226 or NT$8,784 with factory fixtures, subject to a complete quotation. The external cables and target contact cradle are outside that estimate. Review the proposed no-solder setup before committing to hardware.
+65 × 55 mm, four layers, 1.6 mm FR-4. JLCPCB must source and assemble every board component, including rear J10 and through-hole connectors. The original NT$9,000 ceiling for five boards was raised on 26 December 2026, with no new figure set. Rev A as drawn was estimated at NT$8,226, or NT$8,784 with factory fixtures. With the [reviewed changes](docs/review-revA.md#cost-and-sourcing) the estimate is about NT$10,600, subject to a complete quotation. The external cables and target contact cradle are outside that estimate. Review the proposed no-solder setup before committing to hardware.
