@@ -7,6 +7,10 @@ flowchart TD
   P["Pi 4B · USB-C PSU"] --> H["J10 · 5 V"]
   P --> E["J10 · 3.3 V"]
   E --> ID["U9 · ID EEPROM"]
+  E --> J9["J9 · Qwiic"]
+  H --> U25["U25 · HUB_3V3"]
+  U25 --> U24["U24 · USB2514Bi"]
+  H --> BZ["R59 → BZ1 → Q3"]
   H --> A["U4 · CTRL_3V3"]
   H --> C["K2 coil · Q2 and D8"]
   A --> M["U7 · RP2354A"]
@@ -25,7 +29,7 @@ flowchart TD
   I -. "VBUS" .-> D
 ~~~
 
-**P1 · DUT 單一供電路徑。** Pi 使用自己的 USB-C 電源。板上禁止直接跨接 J10 的 5 V 與 J3 VBUS。共地，外殼接地。負載只由 J3 供電，J4、J8 共用開關及分流器。接 Pico 2 時 J8 留空。J3 只接同一部 Pi，兩條 CC 分別以 5.1 kΩ 下拉，無 PD 或供電端功能。目標是已知的 Full Speed 實驗治具，未宣稱 USB 或 HAT 認證。
+**P1 · DUT 單一供電路徑。** Pi 使用自己的 USB-C 電源。板上禁止直接跨接 J10 的 5 V 與 J3 VBUS。共地，外殼接地。負載只由 J3 供電，J4、J8 共用開關及分流器。接 Pico 2 時 J8 留空。J3 只接同一部 Pi，兩條 CC 分別以 5.1 kΩ 下拉，無 PD 或供電端功能。集線器上游可達 High Speed（480 Mbit/s），兩個預定裝置使用 Full Speed（12 Mbit/s）。未宣稱 USB 或 HAT 認證。
 
 **P2 · 啟動順序。** U15 第 3 腳有 10 kΩ 下拉，Q2 的閘極也有下拉。K2 用非保持型 G6S-2F 5 V，1 腳接正電、12 腳由 Q2 拉低。D8 陰極接 PI_5V。只用 COM 4 到 NO 5，第 3 腳與另一組接點懸空。實測須確認線圈極性及裝了續流二極體後的釋放時間。控制器重置時兩個開關都回到關閉，突發掉電時無法保證軟體時序。
 
@@ -38,3 +42,20 @@ U13 位址 0x40，供電端接第 10 腳，DUT 端接第 9、8 腳。0.5 A 經�
 **P5 · 四層規劃。** 第一層為訊號與元件、第二層連續參考地、第三層配電與慢速訊號、第四層服務訊號及接地。取得工廠實際疊構後再算 90 Ω 差分尺寸。D2、D3 順線放置，避免分支、跨分割和接近 LX。實測回灌到 J3、放電及 UART、SWD 漏電。
 
 [硬體指南](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf) · [TPS25221 第 9.5、10 節](https://www.ti.com/lit/ds/symlink/tps25221.pdf) · [INA226](https://www.ti.com/lit/ds/symlink/ina226.pdf) · [G6S 第 6 頁](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6s.pdf) · [AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf)
+
+## Draft B · 集線器與電壓偵測
+
+U25 是由 J10 供電的第二顆 AP2112K。Microchip 列出 USB2514Bi 在高速主機設定完成後，單埠基準最大電流 85 mA，第二個活動埠再加 25 mA。按 110 mA 估算，5.0 V 時穩壓器耗散約 0.187 W，5.25 V 時約 0.215 W。若共用 U4，控制器旁就要額外承擔這些熱量，因此本版分開供電。無風扇疊板時須持續傳輸並量測兩顆穩壓器溫升。另查電容直流偏壓、Pi、相機、感測器、K2、BZ1 和其他 USB 負載。110 mA 僅計集線器 IC。
+
+| 項目 | 初版值與驗證 |
+|---|---|
+| VBUS 與重置 | R48/R49 為 U24.27 專用的兩顆 100 kΩ 分壓。依檢查表圖 7-1，RESET_N 採 R50/C39，10 kΩ 與 1 µF。量測電源上升、快速重啟，確認供電穩定後維持低至少 1 µs。若不足，改用重置監控 IC。 |
+| 設定腳 | R51/R52 各以 100 kΩ 下拉 CFG0/1。依檢查表第 8 節，R53 以 10 kΩ 上拉 NR0，R54 以 100 kΩ 下拉 NR1。NR1:0 = 01 代表 P1 固定。須比對資料表通用的 47～100 kΩ 建議。R55～R58 依 DS00001692E 在 P3/P4 每條線各用 10 kΩ 上拉。硬體檢查表也允許停用埠直接接 3.3 V，本版保留電阻方便逐線檢查。PRTPWR 空接，OCS 使用內部上拉。 |
+| 時脈 | Y3 為 24 MHz，CL = 18 pF。暫估每側引腳與走線寄生 9 pF，C28/C29 各用 27 pF，實測起振及頻偏。R47 為 12 kΩ、1% 接地。 |
+| 旁路 | 六個電源腳用 C30～35，另共用 C36 的 1 µF。C37/C38 為獨立的 CRFILT、PLLFILT 各 100 nF。第 11 腳和裸焊盤 37 接地。 |
+| 蜂鳴器 | Q3 以 2048 Hz、暫定 50% 工作比短鳴。PI_5V 可能超過蜂鳴器的 5 V 工作上限。R59 採 1206 的 18 Ω 限流，D9 箝位。定案前量測線圈兩端波形、溫升與音量。 |
+| ADC | GP27 為 J7.3 電壓的一半。3.3 V 時分壓電流約 16.5 µA。等效 50 kΩ 配 100 nF，有驅動時 τ = 5 ms，訊號線斷開時約 10 ms。GP26/27 需與示波器比對，含通道切換、漏電及移除負載。 |
+
+**測試環境限制。** U24 宣告自供電，但 J4 使用受控的上游 VBUS。PRTPWR2 無法切斷此電源，OCS2 也不會回報本地跳脫。若過早開啟負載，J3 突入電流也要算入下游。待集線器就緒才讓 DUT 上電，另查上游額度、線損及設定前電流。既有模型的 350 mA 上限無法執行 100 mA 的設定前限制。先限於同一台 Pi 的固定治具，擴大用途前重審供電及描述元。
+
+[USB251xB/xBi, DS00001692E](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/USB251xB-xBi-Data-Sheet-DS00001692.pdf) · [USB2514B checklist, DS00004541A](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DesignChecklist/USB2512B-Hardware-Design-Checklist-00004541.pdf) · [RP2350 family](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf) · [GPIO overlays](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)

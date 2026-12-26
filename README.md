@@ -8,21 +8,24 @@ A developer asks a coding agent to fix a Pico 2 startup failure and prove the fi
 
 [Project goal and acceptance example](docs/pcb/design/purpose.md) · [專案目標與理想使用情境](docs/pcb/design/purpose.zh-TW.md)
 
-## Where Rev A stands
+## Draft B · 26 December 2026
 
-**Hardware review only.** Rev A proposes one RP2354A-controlled channel and a Pico 2 fixture. The PCB is unrouted. Four J3 clearance errors, connector proxies and fixture checks block fabrication. No automated run, confirmed cold start or hands-off recovery has been demonstrated. A1–A4 were decided on 25–26 December 2026, but the resulting changes are not in the schematic or PCB yet. See the review notes in [English](docs/review-revA.md) or [繁體中文](docs/review-revA.zh-TW.md).
+**[Start the hardware review](docs/pcb/draft/revB/README.md)** · [架構與逐項對照](docs/pcb/design/architecture.zh-TW.md) · [Six schematic sheets](docs/pcb/draft/revB/schematic.pdf) · [Placement](docs/pcb/assembly/revB/placement.svg) · [A4 fit sheet](docs/pcb/draft/revB/fit-1to1.pdf)
 
-[Review questions and checks](docs/pcb/draft/revA/README.md) · [Schematic PDF](docs/pcb/draft/revA/schematic.pdf) · [Placement and dimensions](docs/pcb/assembly/placement.svg) · [KiCad project](docs/pcb/draft/revA/RePlug.kicad_pro)
+One Pi USB cable now serves the RP2354A and the switched target through U24. The Pi header provides a second control path. J7 reads Pico 3V3 separately from switched VBUS. The board has a camera opening, front-entry connectors, Qwiic, a buzzer and 16 expansion holes.
 
-![Pico 2 bench with RePlug J3 connected to the black USB 2.0 pair on the Pi 4B](docs/pcb/assembly/pico2-wiring.jpg)
+This is an **unrouted review draft**. The [controller model](firmware/README.md) runs on the host. Physical fit, a complete cold start, recovery and assembly pricing still need verification. The [Rev A review](docs/review-revA.md) ([繁體中文](docs/review-revA.zh-TW.md)) records the decisions behind this draft. **J7 pin 3 has changed from ground to Pico 3V3.** Replace the old harness specification.
 
-With the Pi's 40-pin header at the top, the right edge runs from **RJ45** to **blue USB 3.0** to **black USB 2.0**. The cyan cable in this example starts at the black pair and ends at RePlug J3. [See the right-side view](docs/pcb/assembly/README.md#pi-4b-port-order).
+![Pico 2 bench with the black USB 2.0 pair on the Pi 4B feeding J3](docs/pcb/assembly/revB/pico2-wiring.jpg)
+
+With the Pi's 40-pin header at the top, the right edge runs from **RJ45** to **blue USB 3.0** to **black USB 2.0**. The cyan cable starts at the black pair and ends at J3. [Inspect the stack and console](docs/pcb/assembly/README.md).
 
 ## Review path
 
 | Topic | English | 繁體中文 |
 |---|---|---|
 | Purpose and ideal workflow | [What success looks like](docs/pcb/design/purpose.md) | [最終目的與使用情境](docs/pcb/design/purpose.zh-TW.md) |
+| Draft B changes | [Architecture and decisions](docs/pcb/design/architecture.md) | [架構與待確認項目](docs/pcb/design/architecture.zh-TW.md) |
 | Design history | [Iterations](docs/pcb/analysis/iterations.md) | [歷次評估](docs/pcb/analysis/iterations.zh-TW.md) |
 | Sourcing | [JLCPCB candidates](docs/pcb/analysis/parts.md) | [候選料號](docs/pcb/analysis/parts.zh-TW.md) |
 | Five-unit estimate | [Cost model](docs/pcb/analysis/cost.md) | [成本估算](docs/pcb/analysis/cost.zh-TW.md) |
@@ -39,9 +42,10 @@ With the Pi's 40-pin header at the top, the right edge runs from **RJ45** to **b
 | [docs/pcb/assembly](docs/pcb/assembly/README.md) | 3D views of the stack and cabling, dimensioned plan |
 | [docs/pcb/analysis](docs/pcb/analysis/) | Paired English and Traditional Chinese evaluations |
 | [docs/pcb/design](docs/pcb/design/) | Paired English and Traditional Chinese decisions |
-| [docs/pcb/draft/revA](docs/pcb/draft/revA/) | KiCad 10 sources, project libraries, PDF, reports and review script |
-| [docs/pcb/draft/revB](docs/pcb/draft/revB/) | Reserved for a later revision |
+| [docs/pcb/draft/revA](docs/pcb/draft/revA/) | First review, preserved for comparison |
+| [docs/pcb/draft/revB](docs/pcb/draft/revB/) | Current KiCad 10 project, libraries, drawings, checks and parts list |
+| [firmware](firmware/README.md) | Hardware-independent controller state machine and tests |
 
 ## Build assumptions
 
-65 × 55 mm, four layers, 1.6 mm FR-4. JLCPCB must source and assemble every board component, including rear J10 and through-hole connectors. The original NT$9,000 ceiling for five boards was raised on 26 December 2026, with no new figure set. Rev A as drawn was estimated at NT$8,226, or NT$8,784 with factory fixtures. With the [reviewed changes](docs/review-revA.md#cost-and-sourcing) the estimate is about NT$10,600, subject to a complete quotation. The external cables and target contact cradle are outside that estimate. Review the proposed no-solder setup before committing to hardware.
+65 × 55 mm, four copper layers, 1.6 mm FR-4. JLCPCB must procure and fit all board parts including J10 on the back. The bench setup uses preassembled cables and one shared Pico 2 cradle. No owner soldering. The owner lifted the NT$9,000 limit on 26 December 2026. Use the [estimate](docs/pcb/analysis/cost.md) for planning only. Confirm a full quote and the cradle design before ordering.

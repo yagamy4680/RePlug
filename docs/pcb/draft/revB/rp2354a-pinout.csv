@@ -1,0 +1,62 @@
+U7 pad,RP2354A pin,Status,Draft B use,Net,U7 direction,Function,Key connection,Review note
+1,IOVDD,Power,GPIO bank supply,CTRL_3V3,Supply in,3.3 V,U4.5,C10 to C15 decouple the six IOVDD pins.
+2,GP0,Assigned,U7 TX to Pi,PI_RX3,Out,UART0 TX,J10.29 GPIO5 (UART3 RX),PI_RX3 is named from the Pi side.
+3,GP1,Assigned,U7 RX from Pi,PI_TX3,In,UART0 RX,J10.7 GPIO4 (UART3 TX),PI_TX3 is named from the Pi side.
+4,GP2,Assigned,Pi commands,HOST_SDA,I/O,I2C1 SDA,J10.3 GPIO2 (SDA),U7 is the target at proposed address 0x2A. Pi pull-up.
+5,GP3,Assigned,Pi bus clock,HOST_SCL,In,I2C1 SCL,J10.5 GPIO3 (SCL),Pi supplies the bus clock and pull-up.
+6,DVDD,Power,Digital core supply,CORE_1V1,Supply in,1.1 V,"L1.2, C18, C19 and C20",Core regulator output after L1.
+7,GP4,Assigned,Power monitor data,MON_SDA,I/O,I2C0 SDA,U13.4 (INA226 at 0x40),U7 controls the bus. R25 3.9 kOhm to CTRL_3V3.
+8,GP5,Assigned,Power monitor clock,MON_SCL,Out,I2C0 SCL,U13.5 (INA226 at 0x40),U7 supplies the clock. R26 3.9 kOhm to CTRL_3V3.
+9,GP6,Assigned,DUT power switch,PWR_EN,Out,GPIO,U15.3 (TPS25221 EN),High enables U15. R21 10 kOhm holds it off at reset.
+10,GP7,Assigned,DUT power relay,K2_EN,Out,GPIO,R23 to Q2.1 to K2 coil,High energises K2. R24 10 kOhm pulls the gate down.
+11,IOVDD,Power,GPIO bank supply,CTRL_3V3,Supply in,3.3 V,U4.5,C10 to C15 decouple the six IOVDD pins.
+12,GP8,Assigned,DUT switch fault,FAULT_N,In,GPIO interrupt,U15.4 (FAULT),"Active low, open drain. R22 10 kOhm pull-up."
+13,GP9,Assigned,Power monitor alert,ALERT_N,In,GPIO,U13.3 (ALERT),"Active low, open drain. R27 10 kOhm pull-up."
+14,GP10,Assigned,DUT USB data switch,USB_OE_N,Out,GPIO,U20.10 (OE),Low connects hub port 2 to J4. R33 3.9 kOhm defaults to isolated.
+15,GP11,Assigned,DUT UART switch,UART_OE_N,Out,GPIO,U21.10 (OE),Low connects Pi UART5 to J6. R34 3.9 kOhm defaults to isolated.
+16,GP12,Assigned,DUT reset request,RUN_REQ,Out,GPIO,"R35 to U22.1, then J7.2 RUN_LOW",High pulls Pico 2 pin 30 low. R36 10 kOhm pull-down.
+17,GP13,Assigned,DUT BOOTSEL request,BOOT_REQ,Out,GPIO,"R37 to U23.1, then J7.4 BOOT_LOW",High pulls Pico 2 TP6 low. R38 10 kOhm pull-down.
+18,GP14,Assigned,Buzzer drive,BEEP_PWM,Out,PWM7 A,R43 to Q3.1 to BZ1,R44 pulls the gate down. Start at 2048 Hz and 50% duty.
+19,GP15,Expansion,J12 breakout,GP15,Unassigned,GPIO,J12.1,Bare pad. No assigned board function.
+20,IOVDD,Power,GPIO bank supply,CTRL_3V3,Supply in,3.3 V,U4.5,C10 to C15 decouple the six IOVDD pins.
+21,XIN,Dedicated,Reference crystal,XIN,In,Oscillator,Y2.1 and C3,12 MHz crystal with 15 pF load capacitor C3.
+22,XOUT,Dedicated,Reference crystal,XOUT,Out,Oscillator,R4 to Y2.3 and C4,R4 1 kOhm series resistor and C4 15 pF load capacitor.
+23,DVDD,Power,Digital core supply,CORE_1V1,Supply in,1.1 V,"L1.2, C18, C19 and C20",Core regulator output after L1.
+24,SWCLK,Dedicated,U7 debug clock,SWCLK,In,SWD clock,J10.22 GPIO25 and J11.1,R7 10 kOhm pull-up. Use only one SWD driver.
+25,SWDIO,Dedicated,U7 debug data,SWDIO,I/O,SWD data,J10.18 GPIO24 and J11.3,Release Pi GPIO24/25 before attaching a probe to J11.
+26,RUN,Dedicated,Controller reset,CTRL_RUN,In,RUN,TP3.1 and R5,Low resets U7. R5 10 kOhm pull-up. GP12 controls DUT reset.
+27,GP16,Expansion,J12 breakout,GP16,Unassigned,GPIO,J12.2,Bare pad. No assigned board function.
+28,GP17,Expansion,J12 breakout,GP17,Unassigned,GPIO,J12.3,Bare pad. No assigned board function.
+29,GP18,Expansion,J12 breakout,GP18,Unassigned,GPIO,J12.4,Bare pad. No assigned board function.
+30,IOVDD,Power,GPIO bank supply,CTRL_3V3,Supply in,3.3 V,U4.5,C10 to C15 decouple the six IOVDD pins.
+31,GP19,Expansion,J12 breakout,GP19,Unassigned,GPIO,J12.5,Bare pad. No assigned board function.
+32,GP20,Expansion,J12 breakout,GP20,Unassigned,GPIO,J12.6,Bare pad. No assigned board function.
+33,GP21,Expansion,J12 breakout,GP21,Unassigned,GPIO,J12.7,Bare pad. No assigned board function.
+34,GP22,Expansion,J12 breakout,GP22,Unassigned,GPIO,J12.8,Bare pad. No assigned board function.
+35,GP23,Expansion,J12 breakout,GP23,Unassigned,GPIO,J12.9,Bare pad. No assigned board function.
+36,GP24,Expansion,J12 breakout,GP24,Unassigned,GPIO,J12.10,Bare pad. No assigned board function.
+37,GP25,Expansion,J12 breakout,GP25,Unassigned,GPIO,J12.11,Bare pad. No assigned board function.
+38,IOVDD,Power,GPIO bank supply,CTRL_3V3,Supply in,3.3 V,U4.5,C10 to C15 decouple the six IOVDD pins.
+39,DVDD,Power,Digital core supply,CORE_1V1,Supply in,1.1 V,"L1.2, C18, C19 and C20",Core regulator output after L1.
+40,GP26/ADC0,Assigned,Upstream VBUS sense,VBUS_ADC,Analog in,ADC0,R29/R30 and C24 from J3 USB_5V,100 kOhm / 100 kOhm divider and 100 nF. Measures before U15.
+41,GP27/ADC1,Assigned,Target 3.3 V sense,SENSE_ADC,Analog in,ADC1,R39/R40 and C27 from J7.3 TARGET_3V3,"Pico 2 pin 36, 2:1 divider. An open lead also reads low."
+42,GP28,Expansion,J12 breakout,GP28,Unassigned,GPIO,J12.13,"Bare pad. ADC2 capable, no ADC function assigned."
+43,GP29,Expansion,J12 breakout,GP29,Unassigned,GPIO,J12.14,"Bare pad. ADC3 capable, no ADC function assigned."
+44,ADC_AVDD,Power,ADC supply,CTRL_3V3,Supply in,3.3 V,U4.5 and C16,C16 100 nF decoupling.
+45,IOVDD,Power,GPIO bank supply,CTRL_3V3,Supply in,3.3 V,U4.5,C10 to C15 decouple the six IOVDD pins.
+46,VREG_AVDD,Power,Regulator analogue supply,VREG_A,Supply in,Filtered 3.3 V,R3 from CTRL_3V3 and C9,R3 33 Ohm and C9 4.7 uF form the input filter.
+47,VREG_PGND,Ground,Regulator return,GND,Return,Ground,RePlug GND,
+48,VREG_LX,Dedicated,Regulator switch node,LX,Out,Buck switch,L1.1,L1 3.3 uH feeds CORE_1V1.
+49,VREG_VIN,Power,Regulator input,CTRL_3V3,Supply in,3.3 V,U4.5 and C6,C6 4.7 uF decoupling.
+50,VREG_FB,Dedicated,Core voltage feedback,CORE_1V1,Analog in,Feedback,L1.2 and C7,Senses the core supply after L1.
+51,USB_DM,Dedicated,Controller USB D-,MCU_DM,I/O,USB device,R45 to U24.1 P1_DM,27 Ohm series resistor to hub port 1.
+52,USB_DP,Dedicated,Controller USB D+,MCU_DP,I/O,USB device,R46 to U24.2 P1_DP,27 Ohm series resistor to hub port 1.
+53,USB_OTP_VDD,Power,USB and OTP supply,CTRL_3V3,Supply in,3.3 V,U4.5 and C17,Shared CTRL_3V3 rail.
+54,QSPI_IOVDD,Power,Flash I/O supply,CTRL_3V3,Supply in,3.3 V,U4.5,Supply for the QSPI interface.
+55,QSPI_D3,Flash (NC),Internal flash D3,NC,No external I/O,QSPI,In-package flash,Leave unconnected on the PCB. Reserved for flash.
+56,QSPI_CLK,Flash (NC),Internal flash CLK,NC,No external I/O,QSPI,In-package flash,Leave unconnected on the PCB. Reserved for flash.
+57,QSPI_D0,Flash (NC),Internal flash D0,NC,No external I/O,QSPI,In-package flash,Leave unconnected on the PCB. Reserved for flash.
+58,QSPI_D2,Flash (NC),Internal flash D2,NC,No external I/O,QSPI,In-package flash,Leave unconnected on the PCB. Reserved for flash.
+59,QSPI_D1,Flash (NC),Internal flash D1,NC,No external I/O,QSPI,In-package flash,Leave unconnected on the PCB. Reserved for flash.
+60,QSPI_SS,Dedicated,Flash select / BOOTSEL,QSPI_CS,Out / strap in,QSPI SS,R6 to TP4.1 (CTRL_BOOT),Hold TP4 low at reset for U7 USB boot. R6 is 1 kOhm.
+61,EP_GND,Ground,Exposed ground pad,GND,Return,Ground,RePlug GND,KiCad pad 61 is the centre pad of the QFN-60.

@@ -39,3 +39,12 @@ U20 and U21 pin 10 high means isolated. GP12 and GP13 high request low on the ta
 Suggested first tests use a current-limited bench source, a dummy load and an oscilloscope before the Pico. Start with 20 ms contact settling, 20 ms RUN hold after valid power and 10 ms TP6 hold after RUN release, all subject to verification. Try a 1 s discharge deadline with DUT_5V below 0.3 V, followed by a separately observed Pico 3V3 reading. Do not label a hard power cycle successful from U13 alone. Repeat with J6, a connected debug probe and a stuck-high UART. On BOOTSEL failure, open data and power down. Do not blindly repeat writes.
 
 [Pico 2 data sheet, test points](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) · [Switch truth table](https://www.onsemi.com/download/data-sheet/pdf/fsusb42-d.pdf)
+
+## Draft B · What counts as a cold start
+
+1. Select the Pico by the path under U24 **port 2** and confirm identity. Port 1 is U7. Never select the first serial node or first mounted UF2 volume. Use J10 for independent control during hub resets.
+2. The [C11 model](../../../firmware/README.md) uses scaled GP27 readings, live ≥3.0 V and off <0.30 V, each stable for 20 ms. Capture live when cutting power. Require both U13 discharge and `RP_CYCLE_OFF_SEEN` before restarting a verified test. `RP_SAFE_OFF` alone can occur while Pico 3V3 remains high.
+3. After power returns, require `RP_CYCLE_PROVEN` and correct firmware identity. Report missing, stale, inconsistent or interrupted samples as unverified. Capture timestamps and raw measurements. A contact that opens only during the off window could still fake a collapse. Check fixture continuity and scope the rail.
+4. Repeat with J6 driving, a probe attached, external backfeed, a missing SENSE wire, a hub reset and a watchdog halt. Preserve fault evidence, deassert control safely and require a new command. UART must follow a fresh live reading.
+
+The 2 s lease, 60 s UF2 deadline, 50 ms monitor timeout and current limits are model settings. The host must renew the lease, monitor enumeration and enforce the permitted current in each phase. The model has no USB stack or board support. An automatic run has not been demonstrated.

@@ -22,13 +22,13 @@ The result should identify the source revision, image, target and test settings,
 
 ## Responsibility and current gaps
 
-| Part | Intended role | Status in Rev A |
+| Part | Intended role | Status in Draft B |
 |---|---|---|
 | Developer workstation, coding agent or CI | Build the image, choose the test, inspect results and decide on the next change. | Workflow goal. No runner or service is delivered. |
 | Pi 4B | Stay online, identify the target, perform USB transfers, collect UART and request hardware actions. | Pin allocation proposed. Host control software is pending. |
-| RP2354A on RePlug | Control one DUT power path, switch USB and UART, sink RUN and BOOTSEL and read the shunt independently of DUT firmware. | Schematic and unrouted placement only. Firmware and electrical validation are pending. |
-| Pico 2 and fixture | Make repeatable contact without manual soldering, including the TP6 boot contact. | Concept only. The 5 V monitor cannot prove loss of Pico 3V3. |
+| RP2354A on RePlug | Control one DUT power path, switch USB and UART, sink RUN and BOOTSEL and read the shunt independently of DUT firmware. | Six sheets and unrouted placement. Controller logic tested on a host model only. |
+| Pico 2 and fixture | Make repeatable contact without manual soldering, including the TP6 boot contact. | GP27 senses Pico 3V3 in this draft. Sensor accuracy and fixture continuity are unverified. |
 
-The acceptance test for a future revision is an observed hands-off run that includes a deliberately unresponsive target. A missing measurement, unsafe condition or failed recovery must be visible in the result. [A1–A4](../draft/revA/README.md#review-decisions) cover rail sensing, connector keying, cable access and the TP6 fixture. They have been [decided](../../review-revA.md) but not yet applied to the design.
+The acceptance test for a future revision is an observed hands-off run that includes a deliberately unresponsive target. A missing measurement, unsafe condition or failed recovery must be visible in the result. [A1–A4](../draft/revA/README.md#review-decisions) cover rail sensing, connector keying, cable access and the TP6 fixture. They have been [decided](../../review-revA.md) and incorporated in [Draft B](architecture.md). The fixture is a concept.
 
 [Power design](power.md) · [Sequence](sequence.md) · [Cable plan](../../assembly/README.md)

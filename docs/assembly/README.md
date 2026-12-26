@@ -1,42 +1,40 @@
-# Bench assembly · Pico 2 example
+# Bench assembly · Draft B with Pico 2
 
-This is a dry-fit and acceptance plan for a future assembled build. Rev A cannot be powered as drawn because the PCB is unrouted.
+This plan is for dry fitting and a future routed build. The review PCB has no traces. **J7.3 now senses Pico pin 36. Retire the Draft A harness that grounded this position.**
 
-![Pi 4B, RePlug and Pico 2 cabling](../pcb/assembly/pico2-wiring.jpg)
+![Proposed Pi, RePlug and shared cradle](../pcb/assembly/revB/pico2-wiring.jpg)
 
-## Identify the host connections
+## One shared cradle
 
-With the Pi 4B component side up and the 40-pin row at the top, RJ45 occupies the **upper right**, beside that row. The blue USB 3.0 pair is in the middle. The black USB 2.0 pair is nearest the bottom edge with the Pi USB-C power connector. Use the upper socket of the black pair in this example. [View the open sockets](../pcb/assembly/README.md#pi-4b-port-order).
+Use a Pico 2 with factory-fitted headers. The cradle must accept its pins and reach underside TP6 with a spring probe. Commission one assembled holder with prewired or crimped probe contacts and two labelled JST-SH harnesses. Use it on each of the five RePlug boards in turn. The [concept](../review-revA-cradle.png) still needs an actual socket and a tolerance check. The initial TP6 estimate is 7.9 mm from the pin 1 edge and 13.3 mm from the USB end. Confirm the underside orientation, actual coordinates, travel and contact force on a physical board before making a fixture.
 
-## Parts outside the PCBA
-
-Use a Pi 4B with its own power adapter, four 12 mm M2.5 spacers and small heads, a factory-headered Pico 2, two short USB **data** cables, two pre-crimped JST-SH harnesses and a professionally assembled or ready-made fixture. The target cradle must receive the existing header pins, route the two signal harnesses and make a spring contact to the underside of TP6. Its shape in the render is a concept. A compatible fixture has not been sourced or designed for manufacture. Do not plan on soldering a wire to TP6.
-
-All RePlug soldering, including the rear socket, edge shells, console socket and AUX header, is assigned to JLCPCB. Do not accept a partially populated build to recover budget. The user should only fasten hardware, plug in cables and program the controller.
+JLCPCB must procure and fit every RePlug board component, including rear J10, shells and through-hole parts. A partially assembled board or a loose TP6 wire would defeat the no-solder requirement. No fixture supplier has been qualified.
 
 ## Dry fit with all power disconnected
 
-1. Check J10 orientation against the Pi pin 1 mark. Verify that the two header rows are aligned over all 40 positions. Install the spacers and lower the board vertically. Stop at any tilt or hard stop.
-2. Verify 12 mm at all corners before tightening. Check the back of the RJ45 shell against the 65 mm board edge first. Check the nearby PoE pins against the underside below TP1 and TP2. Inspect both USB stacks, header engagement, cooling, protruding tails and ribbons. Use the [dimension sheet](../pcb/assembly/placement.svg).
-3. Try the two left USB plugs together and in both USB-C orientations. With the upstream USB loop in place, plug and unplug an Ethernet lead. Keep its latch accessible and avoid pulling on J3. Fit the console plug above the Pi supply lead. Confirm finger access with J6, J7 and optional J11 fitted.
-4. Confirm each unpowered harness end to end by pin number. The red and violet plugs fit each other's receptacles. A swap can short the Pico TX output to ground. Require a keyed fixture or a connector change before unattended use.
+1. Use the [1:1 outline](../pcb/draft/revB/fit-1to1.pdf). Set actual size and verify the 50 mm ruler. Fit the Pi camera ribbon and close its latch first. Fit four round M2.5 spacers, 12 mm tall with 5 mm outside diameter and small screw heads. Pitch is 58 × 49 mm. Use an open bench without a fan.
+2. Align J10 pin 1 and both rows, slide the slot over the ribbon and lower the board vertically. Stop at any resistance. Confirm 12 mm separation at each corner without preload. Check PoE pins under H2, heatsink, socket contact depth and tails. Inspect the [right-hand ports](../pcb/assembly/README.md#pi-4b-port-order). RJ45 sits closest to the header.
+3. Insert J3 and J4 together. Test both USB-C orientations. Check access to the Ethernet latch, SD card, Pi power, micro-HDMI, J5 and the three front harnesses. Inspect the ribbon stiffener, plug latches, buzzer, mounting heads and J8. Confirm no cable takes the weight of the cradle or puts side load on J10.
 
 ## Cable schedule
 
-| Render | Link | Pin mapping and purpose |
-|---|---|---|
-| Dark grey | External PSU → Pi USB-C | The only Pi power input. The drawing truncates the lead. |
-| Cyan | Pi black USB 2.0 Type-A → J3 USB-C | Upstream data and switched-path input. Start with a flexible 0.5 m lead routed around the back. |
-| Amber | J4 USB-A → Pico 2 Micro-B | Switched data and DUT power. Trial length 0.20–0.25 m. Keep J8 open. |
-| Violet | J6 → cradle | 1 GND → Pico pin 3, 2 DUT_RX → pin 2 GP1, 3 DUT_TX ← pin 1 GP0, 4 GND → pin 8. |
-| Red | J7 → cradle | 1 GND → Pico pin 13, 2 RUN → pin 30, 3 GND → pin 28, 4 BOOT → TP6 underside spring contact. Keep the probe lead and return together and as short as possible. |
-| Optional | J5 → 3.3 V USB UART | 1 open, 2 Pi RX ← adapter TX, 3 Pi TX → adapter RX, 4 ground. No 5 V logic or adapter supply. |
-| Optional | J11 → controller probe | 1 SWCLK, 2 GND, 3 SWDIO. RePlug powers U7. This connection does not program the Pico 2. |
+**J6, J7 and J9 accept the same four-contact plug.** Label each end by connector and function. Check continuity and pin 1 before connecting power. J9 can supply Pi 3.3 V with the DUT off. Swapping plugs can drive a control pin, backfeed a rail or short a signal. Only J9 supports Qwiic.
 
-Lengths are starting points for a physical trial. The USB-C input must come from the same Pi. Neither SH connector is Qwiic. Use a continuity-checked harness with keyed ends or unmistakable labels. Never infer pin 1 from wire colour.
+| Link | Endpoint map and review |
+|---|---|
+| Dark grey · PSU → Pi USB-C | Sole Pi power input. Lead truncated in the drawing. |
+| Cyan · Pi black USB 2.0 upper Type-A → J3 USB-C | Data and upstream VBUS from the same Pi as J10. Try 0.5 m around the back. |
+| Amber · J4 USB-A → Pico 2 Micro-B | Data and measured power. Try 0.20–0.25 m. Leave J8 open. |
+| Violet · J6 UART → cradle | 1 GND → Pico 3, 2 DUT_RX → Pico 2 (GP1), 3 DUT_TX ← Pico 1 (GP0), 4 GND → Pico 8. |
+| Red · J7 control → cradle | 1 GND → Pico 13, 2 RUN_LOW → Pico 30, 3 TARGET_3V3 ← Pico 36, 4 BOOT_LOW → TP6. Keep the probe lead and return short. |
+| J5 · CP2102 option | Verify 3.3 V logic. Match 1 NC to 3V3, 2 Pi RX to TXD, 3 Pi TX to RXD, 4 GND to GND, 5 NC to 5V. Check actual module orientation. |
+| J9 · optional sensor | 1 GND, 2 PI_3V3, 3 SDA, 4 SCL. Check pull-ups on the sensor board. |
+| J11 · optional U7 probe | 1 SWCLK, 2 GND, 3 SWDIO. Use either the Pi GPIO25/24 driver or J11. Put the other driver in high impedance. Halt U7 only with the DUT off. |
 
 ## Acceptance after a routed build
 
-Test each of the five units. With the stack disconnected, check for shorts and use a fixture that can isolate each J10 contact. Common rails can mask open pins. On a current-limited setup, prove default OFF, program U7 via SWD, verify the ID EEPROM on its own bus, and exercise the DUT output first with a dummy load. Confirm the trip current, relay sequence, reset and missing-host responses. Scope DUT_5V and Pico 3V3 together before claiming a full cycle. Then prove Full Speed enumeration, UART loopback, BOOTSEL, UF2 recovery and repeated normal boots with the TP6 probe attached and removed.
+Test each unit. Check for shorts and test each J10 contact independently. Common rails can mask open pins. Prove default off with current limiting. Program U7 via SWD, check the ID EEPROM, then test U15, K2, trip current and reset with a dummy load. Verify hub ports 1 and 2, fault isolation and host loss. J4 can stay powered when the host disables its USB port.
 
-[State machine](../pcb/design/sequence.md) · [Schematic review](../pcb/draft/revA/README.md) · [Pico 2 reference](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)
+Scope DUT_5V and Pico 3V3 together. Compare the traces to U13 and GP27 during discharge and restart. Test UART backfeed, a missing probe, an open sense wire and a stuck target. Prove BOOTSEL, UF2 recovery and repeated boots with the TP6 contact attached and removed. Record firmware identity, failures and recovery attempts.
+
+[State sequence](../pcb/design/sequence.md) · [Review guide](../pcb/draft/revB/README.md) · [Pico 2 reference](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)

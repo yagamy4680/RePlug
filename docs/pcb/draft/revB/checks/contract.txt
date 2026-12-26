@@ -1,0 +1,7 @@
+138 footprints, 126 populated, 41 candidate part numbers
+511 numbered pads, 503 distinct ref/pin matches
+102 named nets, 41 explicit NC nets
+102 complete signal groups and 41 explicit NC pins match the review map
+No routed segments, tracks, vias or copper pours. Only J10 is on the rear.
+65 x 55 mm, R3, 4 layers, 1.6 mm, 4 NPTH. Front CSI opening X44..49 Y35..55, R1.
+J3 ground to NPTH 0.2723 mm. J4/J5/J10 drills, J12 pattern and 0.575 mm SH anchor setback checked.
