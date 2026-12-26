@@ -464,4 +464,15 @@
 		(uuid "fb9e541a-f05e-4ae7-9442-d03bde9a47b1")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/RePlug.3dshapes/Kinghelm_KH-2.54FH-2X20P-H8.5.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

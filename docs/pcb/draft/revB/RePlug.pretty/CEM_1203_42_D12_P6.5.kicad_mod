@@ -105,4 +105,15 @@
 		(uuid "0f938ab1-dc2c-4665-8c2d-aa54ae147f7c")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/RePlug.3dshapes/Same_Sky_CEM-1203_42.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

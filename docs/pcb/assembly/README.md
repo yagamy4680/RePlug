@@ -4,6 +4,14 @@
 
 These views show the proposed assembly. Body sizes, plugs, probe hardware and cable bends are approximate. Use the board drawing and real mating parts for measurements.
 
+## KiCad board views
+
+These two views come from the [Draft B PCB and STEP models](../draft/revB/README.md#open-the-board-in-3d). Use them for connector orientation and pin positions. The separate stack views below show cables and the Pi.
+
+| [Component side](revB/kicad-top.jpg) | [Rear socket](revB/kicad-bottom.jpg) |
+|---|---|
+| ![Top with J3, J4, J5 and BZ1](revB/kicad-top.jpg) | ![Bottom with the 40-position J10 socket](revB/kicad-bottom.jpg) |
+
 ## Console and camera
 
 ![Front of the stack with a CP2102 adapter and the camera ribbon through the notch](revB/console-camera.jpg)

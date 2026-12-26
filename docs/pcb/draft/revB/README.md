@@ -33,6 +33,29 @@ Open [RePlug.kicad_pcb](RePlug.kicad_pcb). Hide the ratsnest, show both Fab laye
 
 Print the [A4 fit sheet](fit-1to1.pdf) at actual size. Verify the 50 mm scale and use only the 1:1 view for fitting. Check [plug envelopes and shell heights](../../design/mechanical.md) and the [cable plan](../../../assembly/README.md). The three front SH connectors are interchangeable mechanically and have different pinouts. The cradle is a concept. The renders show approximate external assemblies.
 
+## Open the board in 3D
+
+Keep the entire [revB directory](./) together. Open [RePlug.kicad_pro](RePlug.kicad_pro), open the PCB and press **Alt+3** in the PCB Editor. Flip the board to inspect J10. Both the board and the local footprint library reference the [six local STEP files](RePlug.3dshapes/) through `${KIPRJMOD}/RePlug.3dshapes/`. Updating from the footprint library retains the model links. If the editor was already open when you updated, close it and reopen the project.
+
+| [KiCad · component side](../../assembly/revB/kicad-top.jpg) | [KiCad · socket side](../../assembly/revB/kicad-bottom.jpg) |
+|---|---|
+| ![USB inputs, buzzer and console](../../assembly/revB/kicad-top.jpg) | ![Rear J10 and through-hole tails](../../assembly/revB/kicad-bottom.jpg) |
+
+These project models use nominal dimensions in millimetres. They are simplified solids made for this review. Contact springs, retention force, lead forming tolerances, solder and plug clearance require a physical check.
+
+| Ref | Local STEP | Reference and placement check |
+|---|---|---|
+| J10 | [Kinghelm KH-2.54FH-2X20P-H8.5](RePlug.3dshapes/Kinghelm_KH-2.54FH-2X20P-H8.5.step) | [C22440842](https://jlcpcb.com/partdetail/24088874-KH_2_54FH_2X20P_H85/C22440842) and the [footprint review](../../../review-revA.md#connector-footprints). The 51.30 × 5.00 × 8.50 socket opens below the board. The 40 tails exit on top. Confirm actual insertion depth. |
+| J3 | [GCT USB4105-GF-A-060](RePlug.3dshapes/GCT_USB4105-GF-A-060.step) | [GCT drawing](https://gct.co/files/drawings/usb4105.pdf). The shell faces left, flush with X = 0. Height 3.31. The four 0.60 stakes and two guide posts stop inside the board. |
+| J4 | [Samtec USB-A-S-F-B-TH](RePlug.3dshapes/Samtec_USB-A-S-F-B-TH.step) | [Samtec drawing](https://suddendocs.samtec.com/prints/usb-a-s-x-x-th-x-mkt.pdf). The flange extends 0.145 beyond the left edge. Check the formed retention legs and pin 1 against a sample. |
+| J5 | [HCTL PM254-1-05-W-8.5](RePlug.3dshapes/HCTL_PM254-1-05-W-8.5.step) | [HCTL drawing](https://datasheet.lcsc.com/datasheet/pdf/257354a5e367715fc15840c0c48ae88f.pdf?productCode=C2897387). Overall 10.20 minus half the 0.40 tail gives 10.00 from the hole centre to the mating face at Y = 55. |
+| BZ1 | [Same Sky CEM-1203(42)](RePlug.3dshapes/Same_Sky_CEM-1203_42.step) | [Same Sky drawing, p. 2](https://www.sameskydevices.com/product/resource/cem-1203-42-.pdf#page=2). Ø12 × 8.50, 6.50 pitch, plus mark at pad 1. The model shows the full 5.30 lead length before trimming. |
+| U20, U21 | [onsemi 846AP](RePlug.3dshapes/onsemi_846AP_MSOP10.step) | [MSOP-10 drawing](https://www.onsemi.com/download/package-drawing/pdf/846ap.pdf). 3 × 3 body, 4.90 lead span and 0.50 pitch. Check the dot at pin 1 on both rotations. |
+
+The other 119 fitted locations use the standard KiCad 10 model library. Install the 3D packages and check `KICAD10_3DMODEL_DIR` if those parts are missing. H1–H4, the seven test pads and J12 deliberately have no component bodies.
+
+A KiCad 10.0.8 STEP export contained all 126 fitted references. Cross-sections just inside the board aligned with 59 drilled positions on J3, J4, J5, J10 and BZ1, including guide holes and stakes. No modelled solid on the seven added placements intersected the board substrate or another component. This check covers nominal CAD geometry only.
+
 ## Recorded checks
 
 | Check | Result and limits |

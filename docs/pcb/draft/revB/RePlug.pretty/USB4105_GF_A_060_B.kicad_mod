@@ -296,4 +296,15 @@
 		(uuid "93e0d382-bd3c-4ec8-a9da-b1b03fb705e5")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/RePlug.3dshapes/GCT_USB4105-GF-A-060.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

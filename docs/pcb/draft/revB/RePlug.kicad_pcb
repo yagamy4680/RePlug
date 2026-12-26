@@ -2841,6 +2841,17 @@
 			(uuid "0f938ab1-dc2c-4665-8c2d-aa54ae147f7c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/RePlug.3dshapes/Same_Sky_CEM-1203_42.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
 		(layer "F.Cu")
@@ -6312,6 +6323,17 @@
 			(uuid "dd7520d2-b558-47dd-9a16-7781423236dc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/RePlug.3dshapes/Samtec_USB-A-S-F-B-TH.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -16240,6 +16262,17 @@
 			(uuid "93e0d382-bd3c-4ec8-a9da-b1b03fb705e5")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/RePlug.3dshapes/GCT_USB4105-GF-A-060.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -19326,6 +19359,17 @@
 			(uuid "1d0b343a-b197-4fd4-8037-cfd520addf27")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/RePlug.3dshapes/onsemi_846AP_MSOP10.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -20248,6 +20292,17 @@
 			(uuid "732b256a-1784-4fbd-8e65-b579f9974488")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/RePlug.3dshapes/onsemi_846AP_MSOP10.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -22774,6 +22829,17 @@
 			(uuid "649cbf6c-5f0e-4ffa-833c-ddd361699e9a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/RePlug.3dshapes/HCTL_PM254-1-05-W-8.5.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_DFN_QFN:QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm"
 		(layer "F.Cu")
@@ -30665,6 +30731,17 @@
 			(uuid "fb9e541a-f05e-4ae7-9442-d03bde9a47b1")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/RePlug.3dshapes/Kinghelm_KH-2.54FH-2X20P-H8.5.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(gr_line
 		(start 100 83)

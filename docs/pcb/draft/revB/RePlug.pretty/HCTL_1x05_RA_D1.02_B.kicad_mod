@@ -184,4 +184,15 @@
 		(uuid "649cbf6c-5f0e-4ffa-833c-ddd361699e9a")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/RePlug.3dshapes/HCTL_PM254-1-05-W-8.5.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

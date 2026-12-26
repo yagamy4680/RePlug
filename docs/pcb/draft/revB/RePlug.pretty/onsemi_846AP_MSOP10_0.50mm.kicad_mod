@@ -339,4 +339,15 @@
 		(uuid "1d0b343a-b197-4fd4-8037-cfd520addf27")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/RePlug.3dshapes/onsemi_846AP_MSOP10.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

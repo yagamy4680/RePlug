@@ -225,4 +225,15 @@
 		(uuid "dd7520d2-b558-47dd-9a16-7781423236dc")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/RePlug.3dshapes/Samtec_USB-A-S-F-B-TH.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
