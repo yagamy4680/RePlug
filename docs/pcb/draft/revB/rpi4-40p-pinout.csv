@@ -1,0 +1,41 @@
+J10 pin,Pi 4B signal (BCM),Status,Draft B use,Net,Pi direction,Function,Key connection,Review note
+1,3V3,Power,ID EEPROM and Qwiic,PI_3V3,Supply out,3.3 V,"U9.8, J9.2 and pull-ups",Shared by J10.1 and J10.17. Separate from CTRL_3V3.
+2,5V,Power,Board supply,PI_5V,Supply out,5 V,"U4, U25, K2 coil and BZ1 driver",Shared by J10.2 and J10.4. DUT power comes from J3.
+3,GPIO2,Assigned,Controller commands,HOST_SDA,I/O,I2C1 SDA,U7.4 GP2 (SDA),Pi pull-up. U7 target address 0x2A proposed.
+4,5V,Power,Board supply,PI_5V,Supply out,5 V,"U4, U25, K2 coil and BZ1 driver",Shared by J10.2 and J10.4. DUT power comes from J3.
+5,GPIO3,Assigned,Controller clock,HOST_SCL,Out,I2C1 SCL,U7.5 GP3 (SCL),Pi supplies the bus clock and pull-up.
+6,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+7,GPIO4,Assigned,Pi TX to U7,PI_TX3,Out,UART3 TX,U7.3 GP1 (UART0 RX),Disable RTS/CTS.
+8,GPIO14,Assigned,Linux console TX,PI_TX0,Out,UART0 TX,J5.3 to CP2102 RXD,3.3 V logic. Verify UART and Bluetooth pin mux.
+9,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+10,GPIO15,Assigned,Linux console RX,PI_RX0,In,UART0 RX,J5.2 from CP2102 TXD,3.3 V logic. J5.1 and J5.5 are NC.
+11,GPIO17,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+12,GPIO18,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+13,GPIO27,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+14,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+15,GPIO22,Assigned,Optional sensor data,QWIIC_SDA,I/O,I2C6 SDA,J9.3 (SDA),R41 3.9 kOhm to PI_3V3. Check sensor pull-ups.
+16,GPIO23,Assigned,Optional sensor clock,QWIIC_SCL,Out,I2C6 SCL,J9.4 (SCL),R42 3.9 kOhm to PI_3V3. Select GPIO22/23 for I2C6.
+17,3V3,Power,ID EEPROM and Qwiic,PI_3V3,Supply out,3.3 V,"U9.8, J9.2 and pull-ups",Shared by J10.1 and J10.17. Separate from CTRL_3V3.
+18,GPIO24,Assigned,U7 debug data,SWDIO,I/O,GPIO SWDIO,U7.25 and J11.3,Set GPIO24 and GPIO25 to inputs before using J11.
+19,GPIO10,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+20,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+21,GPIO9,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+22,GPIO25,Assigned,U7 debug clock,SWCLK,Out,GPIO SWCLK,U7.24 and J11.1,R7 10 kOhm pull-up. Use only one SWD driver.
+23,GPIO11,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+24,GPIO8,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+25,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+26,GPIO7,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+27,GPIO0,Reserved,HAT ID EEPROM data,ID_SD,I/O,ID bus SDA,U9.5 (CAT24C32 at 0x50),R10 3.9 kOhm to PI_3V3. ID EEPROM only.
+28,GPIO1,Reserved,HAT ID EEPROM clock,ID_SC,Out,ID bus SCL,U9.6 (CAT24C32 at 0x50),R11 3.9 kOhm to PI_3V3. ID EEPROM only.
+29,GPIO5,Assigned,Pi RX from U7,PI_RX3,In,UART3 RX,U7.2 GP0 (UART0 TX),Disable RTS/CTS.
+30,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+31,GPIO6,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+32,GPIO12,Assigned,Pi TX to DUT,PI_TX5,Out,UART5 TX,U21.3 to U21.7 to J6.2 DUT_RX,Pico 2 pin 2 (GP1). U7 GP11 low enables U21.
+33,GPIO13,Assigned,Pi RX from DUT,PI_RX5,In,UART5 RX,J6.3 DUT_TX to U21.6 to U21.4,Pico 2 pin 1 (GP0). Disable RTS/CTS to keep the console.
+34,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+35,GPIO19,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+36,GPIO16,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+37,GPIO26,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+38,GPIO20,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.
+39,GND,Ground,Common return,GND,Return,Ground,RePlug GND,
+40,GPIO21,NC,Unused by RePlug,NC,Unassigned,None,None,Check Pi pin mux and overlays before reuse.

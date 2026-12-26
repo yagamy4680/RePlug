@@ -4,6 +4,19 @@
 
 [Changes 1–15](../../design/architecture.md) · [繁體中文對照與待確認項目](../../design/architecture.zh-TW.md) · [Six sheets](schematic.pdf) · [Placement](../../assembly/revB/placement.svg) · [Paper fit check](fit-1to1.pdf) · [3D views](../../assembly/README.md)
 
+## Pin assignments
+
+Both CSVs follow physical pin order. Filter **Status** to find unused pins or compare **Net** across the two files. **Pi direction** and **U7 direction** describe the intended signal flow at each device. For example, `PI_RX3` runs from U7 pad 2 (GP0 TX) to J10 pin 29 (Pi GPIO5 RX).
+
+| CSV | GPIO use in Draft B | Other pins |
+|---|---|---|
+| [rpi4-40p-pinout.csv](rpi4-40p-pinout.csv) · Pi 4B J10 | 12 assigned, 2 reserved for the ID EEPROM, 14 NC | 4 supply pins and 8 grounds |
+| [rp2354a-pinout.csv](rp2354a-pinout.csv) · U7 | 17 assigned, 13 on J12 for expansion | All supply, ground and dedicated pins, including the exposed ground pad (KiCad pad 61) |
+
+`NC` means the schematic explicitly leaves the pin open. Check the Pi pin mux before reusing a GPIO. U7 pads 55–59 are marked `Flash (NC)` because the RP2354A uses in-package flash. Keep these pads open. `Expansion` means the GPIO reaches an unpopulated J12 pad and has no assigned role.
+
+See the [signal paths](../../design/signals.md), [Pi header numbering](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio-pinout) and [RP2354A pinout](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-4-rp2350-datasheet.pdf#page=16). The CSVs reflect the schematic and PCB pad nets before routing. Firmware and Linux pin settings still need verification.
+
 ## Decisions for this review
 
 | ID | Proposed direction | What could change the design |
