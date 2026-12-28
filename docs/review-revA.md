@@ -311,7 +311,7 @@ Not verified:
 
 - J10 contact depth, bottom-out depth and accepted pin size, and J5's accepted pin size and depth. Kinghelm does not dimension them.
 - J3 solderability after the pad trim. Ask GCT or use a sample.
-- J4 pin 1 side, because Samtec does not label its layout view.
+- Correction, 2026-12-28. Samtec labels 01 and 04. Reading the layout from the component side puts J4.1 at smaller Y (29.15 mm). Verify on a sample.
 - DRC with the corrections. The gaps are calculated, and KiCad has not been rerun.
 - Fit with real plugs and cables.
 

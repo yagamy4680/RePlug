@@ -32,6 +32,7 @@ typedef struct {
     bool     contacts;
     int32_t  pipe_mv[3], pipe_ua[3]; /* conversion and I2C delay */
     /* Faults to inject. */
+    bool     hub_reset, watchdog_off, wrong_identity;
     bool     monitor_dead;
     bool     j3_gone;
     bool     u15_stuck_on;
@@ -83,6 +84,8 @@ static void check_rules(const board_t *b, rp_state_t was, rp_outputs_t old)
     if (s == RP_SAFE_OFF) CHECK(!o.k2_closed);
     if (o.k2_closed && !old.k2_closed) CHECK(s == RP_MAKE);
     if (!o.k2_closed && old.k2_closed) CHECK(!old.u15_on || s == RP_FAULT);
+    if (o.sense_pullup) CHECK(!o.u15_on && !o.k2_closed && s == RP_SAFE_OFF);
+    if (!b->sm.cfg.boot_wire) CHECK(!o.boot_low);
     if (o.run_low) CHECK(o.boot_low); /* RUN is always released first */
     if (o.boot_low) CHECK(s == RP_MAKE || s == RP_RAMP || s == RP_SAMPLE);
     CHECK((s == RP_FAULT) == (b->sm.fault != RP_FAULT_NONE));
@@ -112,6 +115,10 @@ static void board_step(board_t *b, rp_cmd_t cmd)
         .cmd = cmd,
         .switch_fault = b->switch_fault,
         .monitor_alert = b->alert,
+        .watchdog_armed = !b->watchdog_off,
+        .hub_reset = b->hub_reset,
+        .matched_session = b->wrong_identity || !o.usb_connect ? 0 : b->sm.session,
+        .probe_mv = o.sense_pullup ? (b->sense_open ? 580 : 310) : 0,
         .monitor_new = !b->monitor_dead && b->now % 2 == 0,
         .rail_mv = b->force_mv ? b->force_mv : b->pipe_mv[2],
         .current_ua = b->force_ua ? b->force_ua : b->pipe_ua[2],
@@ -133,7 +140,11 @@ static void board_step(board_t *b, rp_cmd_t cmd)
 static void board_init_at(board_t *b, uint32_t now)
 {
     *b = (board_t){ .now = now, .load_ua = 40000 };
-    rp_init(&b->sm, NULL, now);
+    rp_config_t cfg = rp_default_config();
+    cfg.boot_wire = true; /* exercise the optional fixture in legacy sequences */
+    cfg.probe_min_mv = 270; /* synthetic per-board calibration */
+    cfg.probe_max_mv = 350;
+    rp_init(&b->sm, &cfg, now, RP_POWER_ON, NULL);
     for (int i = 0; i < 10; i++) board_step(b, RP_CMD_NONE);
     CHECK(b->sm.state == RP_SAFE_OFF);
 }
@@ -206,6 +217,8 @@ static void test_normal_cycle(void)
     until(&b, RP_SAFE_OFF, 1000);
     CHECK(b.rail_mv < 300);
     CHECK(b.sm.last_end == RP_END_HOST_OFF);
+    CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_OFF_CHECK_PENDING);
+    run(&b, 650);
     CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_OK); /* and again */
 }
 
@@ -297,7 +310,7 @@ static void test_preflight(void)
     CHECK(b.sm.state == RP_SAFE_OFF); /* a refused request is not kept */
 
     b = (board_t){ .now = 7, .monitor_dead = true };
-    rp_init(&b.sm, NULL, b.now);
+    rp_init(&b.sm, NULL, b.now, RP_POWER_ON, NULL);
     CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_NO_MEASUREMENT);
     CHECK(until(&b, RP_FAULT, 60) == 49);
     CHECK(b.sm.fault == RP_FAULT_MONITOR_LOST);
@@ -348,6 +361,7 @@ static void test_uart(void)
     send(&b, RP_CMD_OFF);
     CHECK(!b.sm.out.uart_connect);
     until(&b, RP_SAFE_OFF, 1100);
+    run(&b, 650);
     send(&b, RP_CMD_START_NORMAL);
     until(&b, RP_ACTIVE, 200);
     run(&b, 100);
@@ -355,6 +369,7 @@ static void test_uart(void)
 
     send(&b, RP_CMD_OFF); /* and so is the old rail check */
     until(&b, RP_SAFE_OFF, 1100);
+    run(&b, 650);
     send(&b, RP_CMD_START_NORMAL);
     until(&b, RP_ACTIVE, 200);
     CHECK(send(&b, RP_CMD_UART_ON) == RP_REPLY_OK && !b.sm.out.uart_connect);
@@ -371,82 +386,162 @@ static void cycle(board_t *b, int off_ms)
     run(b, 50);
 }
 
+static void begin_off(board_t *b)
+{
+    bring_to(b, RP_ACTIVE);
+    run(b, 50);
+    CHECK(b->sm.cycle == RP_CYCLE_NONE);
+    CHECK(send(b, RP_CMD_OFF) == RP_REPLY_OK);
+    CHECK(b->sm.cycle == RP_CYCLE_WAS_ON);
+    until(b, RP_SAFE_OFF, 1100);
+}
+
 static void test_cycle_proof(void)
 {
     board_t b;
+    begin_off(&b);
+    run(&b, 250);
+    CHECK(b.sm.cycle == RP_CYCLE_WAS_ON);
+    CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_OFF_CHECK_PENDING);
+    run(&b, 400);
+    CHECK(b.sm.cycle == RP_CYCLE_OFF_SEEN && b.sm.low_time_ms >= 500);
+    send(&b, RP_CMD_START_NORMAL); /* cancel before U15 was enabled */
+    send(&b, RP_CMD_OFF);
+    until(&b, RP_SAFE_OFF, 1100);
+    CHECK(b.sm.cycle == RP_CYCLE_OFF_SEEN);
+    b.wrong_identity = true;
+    CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_OK);
+    until(&b, RP_ACTIVE, 200);
+    run(&b, 50);
+    CHECK(b.sm.cycle != RP_CYCLE_PROVEN);
+    b.wrong_identity = false;
+    run(&b, 1);
+    CHECK(b.sm.cycle == RP_CYCLE_PROVEN);
+    cycle(&b, 650);
+    CHECK(b.sm.cycle == RP_CYCLE_PROVEN);
+    b.hub_reset = true;
+    run(&b, 1);
+    CHECK(b.sm.fault == RP_FAULT_HUB_RESET && b.sm.cycle == RP_CYCLE_NONE);
+
+    begin_off(&b);
+    run(&b, 650);
+    b.io_backfeed = true; /* probe now powers the target */
+    run(&b, 50);
+    CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_RAIL_NOT_LOW);
+    CHECK(b.sm.state == RP_SAFE_OFF && b.sm.cycle == RP_CYCLE_NONE);
+
     bring_to(&b, RP_ACTIVE);
     run(&b, 50);
-    CHECK(b.sm.cycle == RP_CYCLE_NONE); /* first start proves nothing */
-    send(&b, RP_CMD_OFF);
-    CHECK(b.sm.cycle == RP_CYCLE_WAS_ON);
-    until(&b, RP_SAFE_OFF, 1100);
-    run(&b, 200);
-    CHECK(b.sm.cycle == RP_CYCLE_OFF_SEEN);
-    send(&b, RP_CMD_START_NORMAL); /* stopped before power: still valid */
-    send(&b, RP_CMD_OFF);
-    until(&b, RP_SAFE_OFF, 1100);
-    CHECK(b.sm.cycle == RP_CYCLE_OFF_SEEN);
-    send(&b, RP_CMD_START_NORMAL);
-    until(&b, RP_ACTIVE, 200);
-    run(&b, 50);
-    CHECK(b.sm.cycle == RP_CYCLE_PROVEN);
-    cycle(&b, 200); /* the next cycle needs its own evidence */
-    CHECK(b.sm.cycle == RP_CYCLE_PROVEN);
-
-    b.io_backfeed = true; /* 5 V goes low but the Pico stays alive */
-    cycle(&b, 2000);
-    CHECK(b.sm.cycle == RP_CYCLE_NONE);
-    b.io_backfeed = false;
-
-    b.sense_open = true; /* broken wire reads 0 V throughout */
-    run(&b, 50);
-    cycle(&b, 200);
-    CHECK(b.sm.cycle == RP_CYCLE_NONE);
-    b.sense_open = false;
-    run(&b, 50);
-    CHECK(b.sm.cycle == RP_CYCLE_NONE); /* mended later: no before reading */
-
-    send(&b, RP_CMD_OFF); /* wire breaks while off */
     b.sense_open = true;
-    until(&b, RP_SAFE_OFF, 1100);
-    run(&b, 200);
-    CHECK(b.sm.cycle == RP_CYCLE_OFF_SEEN);
-    send(&b, RP_CMD_START_NORMAL);
-    until(&b, RP_ACTIVE, 200);
-    run(&b, 500);
-    CHECK(b.sm.cycle != RP_CYCLE_PROVEN);
-
-    bring_to(&b, RP_ACTIVE); /* a short dip is not off */
     run(&b, 50);
-    b.io_backfeed = true;
-    send(&b, RP_CMD_OFF);
-    until(&b, RP_SAFE_OFF, 1100);
-    b.sense_open = true;
-    run(&b, 10);
+    cycle(&b, 650);
     b.sense_open = false;
-    run(&b, 50);
-    CHECK(b.sm.cycle == RP_CYCLE_WAS_ON);
-    b.io_backfeed = false;
-    run(&b, 200);
-    CHECK(b.sm.cycle == RP_CYCLE_OFF_SEEN);
-    b.io_backfeed = true; /* 3V3 from elsewhere is not our power */
-    run(&b, 50);
-    send(&b, RP_CMD_START_NORMAL);
-    run(&b, 10);
-    CHECK(b.sm.state == RP_MAKE && b.sm.cycle == RP_CYCLE_OFF_SEEN);
+    run(&b, 100);
+    CHECK(b.sm.cycle == RP_CYCLE_NONE); /* missing initial high */
 
-    bring_to(&b, RP_UF2); /* a cycle ended by a fault counts too */
+    bring_to(&b, RP_UF2);
     run(&b, 50);
     b.alert = true;
     run(&b, 1);
     b.alert = false;
-    CHECK(b.sm.cycle == RP_CYCLE_WAS_ON);
-    run(&b, 500);
+    run(&b, 700);
     CHECK(send(&b, RP_CMD_RESET_FAULT) == RP_REPLY_OK);
-    send(&b, RP_CMD_START_NORMAL);
-    until(&b, RP_ACTIVE, 200);
+    CHECK(b.sm.cycle == RP_CYCLE_NONE);
+}
+
+static void test_off_window(void)
+{
+    board_t b;
+    for (int second = 0; second < 2; ++second) {
+        begin_off(&b);
+        for (int t=0; t<800 && b.sm.sense != (second ? RP_RECHECK : RP_PULSE); t++)
+            run(&b, 1);
+        CHECK(b.sm.out.sense_pullup);
+        b.sense_open = true;
+        run(&b, 20);
+        b.sense_open = false; /* restored before power returns */
+        CHECK(!b.sm.out.sense_pullup && b.sm.cycle == RP_CYCLE_NONE);
+        run(&b, 600);
+        CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_OK);
+        until(&b, RP_ACTIVE, 200);
+        run(&b, 100);
+        CHECK(b.sm.cycle == RP_CYCLE_NONE);
+    }
+    bring_to(&b, RP_ACTIVE);
     run(&b, 50);
-    CHECK(b.sm.cycle == RP_CYCLE_PROVEN);
+    send(&b, RP_CMD_OFF);
+    b.sense_open = true;
+    run(&b, 3);
+    CHECK(b.sm.cycle == RP_CYCLE_NONE); /* implausibly fast decay */
+    begin_off(&b);
+    b.sm.cfg.probe_min_mv = 0;
+    run(&b, 800);
+    CHECK(b.sm.cycle == RP_CYCLE_NONE); /* no calibration */
+    begin_off(&b);
+    run(&b, 150);
+    b.now += 8;
+    run(&b, 650);
+    CHECK(b.sm.cycle == RP_CYCLE_NONE); /* lost evidence */
+    begin_off(&b);
+    run(&b, 200);
+    b.io_backfeed = true;
+    run(&b, 10);
+    CHECK(b.sm.cycle == RP_CYCLE_NONE);
+    begin_off(&b);
+    run(&b, 200);
+    b.monitor_dead = true;
+    run(&b, 100);
+    CHECK(b.sm.fault == RP_FAULT_MONITOR_LOST && b.sm.cycle == RP_CYCLE_NONE);
+}
+
+static void test_reset_latch(void)
+{
+    board_t b;
+    const rp_state_t states[] = {RP_MAKE, RP_RAMP, RP_SAMPLE, RP_UF2, RP_ACTIVE};
+    for (size_t i=0; i<sizeof states / sizeof states[0]; ++i) {
+        bring_to(&b,states[i]);
+        rp_scratch_t log=rp_snapshot(&b.sm);
+        rp_init(&b.sm,NULL,b.now,RP_WATCHDOG_RESET,&log);
+        CHECK(b.sm.prior_valid && b.sm.prior.state == states[i] && b.sm.prior.session == 1);
+        CHECK(b.sm.fault == RP_FAULT_WATCHDOG && b.sm.state == RP_FAULT);
+        CHECK(!b.sm.out.u15_on && !b.sm.out.k2_closed && !b.sm.out.usb_connect);
+        CHECK(send(&b, RP_CMD_START_NORMAL) == RP_REPLY_FAULTED);
+        run(&b, 900);
+        CHECK(b.sm.state == RP_FAULT);
+        CHECK(send(&b, RP_CMD_RESET_FAULT) == RP_REPLY_OK);
+        CHECK(b.sm.state == RP_SAFE_OFF && !b.sm.out.u15_on);
+    }
+    rp_scratch_t bad={0};
+    rp_init(&b.sm,NULL,b.now,RP_BROWNOUT_RESET,&bad);
+    CHECK(!b.sm.prior_valid && b.sm.fault == RP_FAULT_BROWNOUT);
+    rp_init(&b.sm,NULL,b.now,RP_UNKNOWN_RESET,NULL);
+    CHECK(b.sm.state == RP_FAULT && b.sm.fault == RP_FAULT_UNCERTAIN_RESET);
+    rp_scratch_t latched=rp_snapshot(&b.sm);
+    rp_init(&b.sm,NULL,b.now,RP_POWER_ON,&latched);
+    CHECK(b.sm.state == RP_FAULT && b.sm.prior_valid);
+}
+
+static void test_direct(void)
+{
+    board_t b;
+    board_init(&b);
+    rp_init(&b.sm,NULL,b.now,RP_POWER_ON,NULL);
+    run(&b, 25);
+    CHECK(!b.sm.cfg.boot_wire && b.sm.cfg.current_max_ua == 300000);
+    CHECK(send(&b,RP_CMD_START_BOOTSEL)==RP_REPLY_NO_BOOT_WIRE);
+    CHECK(b.sm.state==RP_SAFE_OFF && !b.sm.out.k2_closed);
+    b.watchdog_off=true;
+    CHECK(send(&b,RP_CMD_START_NORMAL)==RP_REPLY_WATCHDOG_REQUIRED);
+    b.watchdog_off=false;
+    CHECK(send(&b,RP_CMD_START_NORMAL)==RP_REPLY_OK);
+    until(&b,RP_ACTIVE,200);
+    b.watchdog_off=true;
+    run(&b,1);
+    CHECK(b.sm.fault==RP_FAULT_WATCHDOG_LOST);
+    bring_to(&b,RP_RAMP);
+    b.force_ua=300001;
+    run(&b,2);
+    CHECK(b.sm.fault==RP_FAULT_CURRENT);
 }
 
 static void test_fault_from_every_state(void)
@@ -740,6 +835,7 @@ int main(void)
         T(test_uf2_cancel_and_timeout), T(test_lease),
         T(test_lease_lost_while_starting), T(test_preflight),
         T(test_wrong_state_commands), T(test_uart), T(test_cycle_proof),
+        T(test_off_window), T(test_reset_latch), T(test_direct),
         T(test_fault_from_every_state), T(test_relay_bound),
         T(test_old_measurements), T(test_reset_waits_for_relay),
         T(test_supply_faults), T(test_drain_faults), T(test_fault_reset),

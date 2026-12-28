@@ -1,8 +1,8 @@
 [English](iterations.md)
 
-# 從可行性評估到 Draft B
+# 從可行性評估到 Draft C
 
-早期可行性報告也曾使用 Rev A 名稱。本 repo 的 **Rev A** 指的是已有網表的 [KiCad 專案](../draft/revA/README.md)。以下彙整 2026 年 12 月 23 日的可行性評估至 26 日的設計審查。各輪計價範圍不同，金額只供決策參考。
+早期可行性報告也曾使用 Rev A 名稱。本 repo 的 **Rev A** 指的是已有網表的 [KiCad 專案](../draft/revA/README.md)。以下彙整 2026 年 12 月 23 日的可行性評估至 28 日的設計審查。各輪計價範圍不同，金額只供決策參考。
 
 | 階段 | 評估結果 | 決定 |
 |---|---|---|
@@ -21,3 +21,7 @@
 - U13 採 DGST 包裝。先前查到 DGSR 最低預購量為 17 顆，下單前要再確認庫存與損耗量。
 
 資料來自整合版試排、Pico 2 精簡版與 RP2354A 全代工三次評估。另見[候選料表](parts.zh-TW.md)、[成本模型](cost.zh-TW.md)、[硬體設計指南](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf) 和[訊號開關規格書](https://www.onsemi.com/download/data-sheet/pdf/fsusb42-d.pdf)。
+
+## 2026-12-28 · Draft C
+
+保留既有功能，新增獨立重置，改用直接接線與 Pico Probe。治具只留作未來選項，現行預算見[成本](cost.zh-TW.md)。上方數字與接法僅代表各版歷史狀態。

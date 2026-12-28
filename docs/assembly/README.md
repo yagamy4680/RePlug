@@ -1,40 +1,44 @@
-# Bench assembly · Draft B with Pico 2
+[繁體中文](README.zh-TW.md)
 
-This plan is for dry fitting and a future routed build. The review PCB has no traces. **J7.3 now senses Pico pin 36. Retire the Draft A harness that grounded this position.**
+# Direct bench wiring and recovery
 
-![Proposed Pi, RePlug and shared cradle](../pcb/assembly/revB/pico2-wiring.jpg)
-
-## One shared cradle
-
-Use a Pico 2 with factory-fitted headers. The cradle must accept its pins and reach underside TP6 with a spring probe. Commission one assembled holder with prewired or crimped probe contacts and two labelled JST-SH harnesses. Use it on each of the five RePlug boards in turn. The [concept](../review-revA-cradle.png) still needs an actual socket and a tolerance check. The initial TP6 estimate is 7.9 mm from the pin 1 edge and 13.3 mm from the USB end. Confirm the underside orientation, actual coordinates, travel and contact force on a physical board before making a fixture.
-
-JLCPCB must procure and fit every RePlug board component, including rear J10, shells and through-hole parts. A partially assembled board or a loose TP6 wire would defeat the no-solder requirement. No fixture supplier has been qualified.
-
-## Dry fit with all power disconnected
-
-1. Use the [1:1 outline](../pcb/draft/revB/fit-1to1.pdf). Set actual size and verify the 50 mm ruler. Fit the Pi camera ribbon and close its latch first. Fit four round M2.5 spacers, 12 mm tall with 5 mm outside diameter and small screw heads. Pitch is 58 × 49 mm. Use an open bench without a fan.
-2. Align J10 pin 1 and both rows, slide the slot over the ribbon and lower the board vertically. Stop at any resistance. Confirm 12 mm separation at each corner without preload. Check PoE pins under H2, heatsink, socket contact depth and tails. Inspect the [right-hand ports](../pcb/assembly/README.md#pi-4b-port-order). RJ45 sits closest to the header.
-3. Insert J3 and J4 together. Test both USB-C orientations. Check access to the Ethernet latch, SD card, Pi power, micro-HDMI, J5 and the three front harnesses. Inspect the ribbon stiffener, plug latches, buzzer, mounting heads and J8. Confirm no cable takes the weight of the cradle or puts side load on J10.
+[![B · Direct leads](../pcb/assembly/revC/wiring-b.svg)](../pcb/assembly/revC/wiring-b.svg)
 
 ## Cable schedule
 
-**J6, J7 and J9 accept the same four-contact plug.** Label each end by connector and function. Check continuity and pin 1 before connecting power. J9 can supply Pi 3.3 V with the DUT off. Swapping plugs can drive a control pin, backfeed a rail or short a signal. Only J9 supports Qwiic.
+Use headers installed at the factory, a keyed target DEBUG connector, pre-crimped leads and a matching SWD adapter. The probe here is a headered Pico running debugprobe on Pico, with the default pin mapping. Match signals if using a different CMSIS-DAP probe. ST-LINK-V3 is for STM32 targets only.
 
-| Link | Endpoint map and review |
-|---|---|
-| Dark grey · PSU → Pi USB-C | Sole Pi power input. Lead truncated in the drawing. |
-| Cyan · Pi black USB 2.0 upper Type-A → J3 USB-C | Data and upstream VBUS from the same Pi as J10. Try 0.5 m around the back. |
-| Amber · J4 USB-A → Pico 2 Micro-B | Data and measured power. Try 0.20–0.25 m. Leave J8 open. |
-| Violet · J6 UART → cradle | 1 GND → Pico 3, 2 DUT_RX → Pico 2 (GP1), 3 DUT_TX ← Pico 1 (GP0), 4 GND → Pico 8. |
-| Red · J7 control → cradle | 1 GND → Pico 13, 2 RUN_LOW → Pico 30, 3 TARGET_3V3 ← Pico 36, 4 BOOT_LOW → TP6. Keep the probe lead and return short. |
-| J5 · CP2102 option | Verify 3.3 V logic. Match 1 NC to 3V3, 2 Pi RX to TXD, 3 Pi TX to RXD, 4 GND to GND, 5 NC to 5V. Check actual module orientation. |
-| J9 · optional sensor | 1 GND, 2 PI_3V3, 3 SDA, 4 SCL. Check pull-ups on the sensor board. |
-| J11 · optional U7 probe | 1 SWCLK, 2 GND, 3 SWDIO. Use either the Pi GPIO25/24 driver or J11. Put the other driver in high impedance. Halt U7 only with the DUT off. |
+| From / 來源 | Pin or cable / 線材 | To / 目的 |
+|---|---|---|
+| Pi 4B | USB-C PSU | Pi power |
+| Pi header | 1–40 ↔ 1–40 | J10 rear socket |
+| Pi USB 2.0 A | A to C, USB 2.0 data | J3 |
+| J4 | USB-A to Micro-B, 5 V + data | Pico 2 USB |
+| J6.1 / J6.4 | GND / GND | Pico 3 / 8 |
+| J6.2 | DUT_RX | Pico 2 (GP1 RX) |
+| J6.3 | DUT_TX | Pico 1 (GP0 TX) |
+| J7.1 | GND | Pico 13 |
+| J7.2 | RUN_LOW | Pico 30 (RUN) |
+| J7.3 | TARGET_3V3 | Pico 36 (3V3 OUT) |
+| J7.4 | BOOT_LOW | B · NC, insulated / 懸空絕緣 · A · TP6 |
+| Pi second USB-A | USB data | Pico Probe Micro-B |
+| Probe 4 (GP2) / 3 / 5 (GP3) | SWCLK / GND / SWDIO | DUT DEBUG 1 / 2 / 3 |
+| J5 optional | 1 NC, 2 RX, 3 TX, 4 GND, 5 NC | CP2102 TXD → 2, RXD ← 3, GND ↔ 4 |
+| J9 optional | 1 GND, 2 SENS_3V3, 3 SDA, 4 SCL | 3.3 V sensor |
+| J8 / J12 | AUX / GPIO | Leave open / 本版不用 |
 
-## Acceptance after a routed build
+Before power, verify continuity and label each SH cable. J6, J7 and J9 fit the same plug. Never infer power by wire colour. A red pin 2 can be RX or RUN. A former J7 ground lead on pin 3 would short Pico 3V3. Retire it. Fit the CSI ribbon first, install 12 mm spacers, lower J10 straight onto the header and check contact depth before tightening. Fit J3, J4, J6 and J7 before the optional dongle. Keep J7.4 individually insulated. Never connect the probe UART or supply. If SWD backfeeds the DUT, release it or unplug it. A floating J7.3 also reads low. Confirm continuity while off.
 
-Test each unit. Check for shorts and test each J10 contact independently. Common rails can mask open pins. Prove default off with current limiting. Program U7 via SWD, check the ID EEPROM, then test U15, K2, trip current and reset with a dummy load. Verify hub ports 1 and 2, fault isolation and host loss. J4 can stay powered when the host disables its USB port.
+## Host setup and ownership
 
-Scope DUT_5V and Pico 3V3 together. Compare the traces to U13 and GP27 during discharge and restart. Test UART backfeed, a missing probe, an open sense wire and a stuck target. Prove BOOTSEL, UF2 recovery and repeated boots with the TP6 contact attached and removed. Record firmware identity, failures and recovery attempts.
+1. Store the required overlays in the active Pi boot `config.txt` even if U9 is programmed. Enable I²C1 on GPIO2/3 and `dtoverlay=i2c6,pins_0_1`. Do not enable `i2c_vc` or `i2c0`. Enable UART3 and UART5 without flow control. Preserve the Linux console on GPIO14/15. Verify the running pin mux, bus numbers and Bluetooth settings.
+2. Claim U26 exclusively at 0x20. On **every** host start clear OLAT (0x0A ← 0x00), then write IODIR (0x00 ← 0xFC). Read back both before granting any session. Initial inputs float low through R61/R62. A Pi reboot can leave a reset asserted. On write or readback failure inhibit tests. GP0 high pulls hub reset low through Q4/R63. GP1 high pulls U7 RUN low through Q5. Preserve the other bit on any change. Deassert deliberately and verify rails and enumeration before proceeding.
+3. U9 owns 0x50. No J9 sensor may use either address. R10 and R11 are 3.9 kΩ each. Check parallel sensor pull-ups, cable capacitance and rise time. A stuck sensor can prevent EEPROM boot discovery and both resets. Stop tests, attempt an I²C bus clear, then power down and unplug the sensor if it persists. While blocked, only Pi SWD remains for U7 recovery. The hub has no independent reset path. Verify repeated U26 transactions while streaming CSI video.
+4. Keep J4 off until the hub enumerates. Port-off and `uhubctl` do not switch J4. Use U7, U13 and SENSE as the authority. Record any reset of the hub, invalidate the run, recover over the header, recheck identities and require explicit acknowledgement before a new session. Disable autosuspend for this hub or qualify overnight resume.
+5. Use SWD to flash and recover a hung Pico. Forced BOOTSEL is disabled. UF2 needs cooperating firmware or manual button operation. A host acknowledgement clears a fault only after safe readings. It never grants a new start. See [state timing](../pcb/design/sequence.md).
 
-[State sequence](../pcb/design/sequence.md) · [Review guide](../pcb/draft/revB/README.md) · [Pico 2 reference](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)
+## A · Concept only
+
+[Alternative wiring](../pcb/assembly/revC/wiring-a.svg) would use two straight-through SH leads, sockets and a TP6 spring contact. Keep the debug and USB connectors clear. No fixture is included.
+
+[Pi overlays](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) · [Probe firmware pins](https://github.com/raspberrypi/debugprobe/blob/master/include/board_pico_config.h) · [Keyed debug connector](https://pip-assets.raspberrypi.com/categories/885-raspberry-pi-debug-probe/documents/RP-008189-DS-1-debug-connector-specification.pdf) · [Pico 2](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)

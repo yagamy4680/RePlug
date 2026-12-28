@@ -1,50 +1,31 @@
 [English](sequence.md)
 
-# 控制器狀態機
-
-這是單片 Pico 2 的韌體提案。韌體執行前由硬體預設值接管。每次啟用須有主機授權並定期續期。圖示主要轉換，以下故障規則適用於**所有狀態**。
+# 監督狀態與冷啟動證據
 
 ~~~mermaid
 stateDiagram-v2
-  [*] --> SafeOff
-  SafeOff --> Make: host request and preflight OK
-  Make --> Ramp: contacts stable
-  Ramp --> Active: normal boot and rail valid
-  Ramp --> Sample: BOOTSEL and rail valid
-  Sample --> UF2: release RUN then TP6
-  UF2 --> Active: flash verified and reboot
-  Active --> Isolate: off or lease lost
-  UF2 --> Isolate: cancel or timeout
-  Isolate --> Drain: data open and U15 off
-  Drain --> SafeOff: K2 open and rail low
-  Ramp --> Fault: supply error
-  Active --> Fault: fault or monitor lost
-  Drain --> Fault: discharge timeout
-  Fault --> SafeOff: cause cleared and explicit reset
+    [*] --> SafeOff : power on
+    [*] --> Fault : watchdog or brownout
+    SafeOff --> Make : accepted start
+    Make --> Ramp : 20 ms
+    Ramp --> Active : valid rail
+    Ramp --> Sample : fixture only
+    Sample --> UF2 : release RUN then TP6
+    UF2 --> Active : verified reboot
+    Active --> Isolate : stop or lease loss
+    Isolate --> Drain : U15 off
+    Drain --> SafeOff : K2 open and 5 V low
+    Fault --> SafeOff : explicit safe acknowledgement
 ~~~
 
-| 狀態 | K2 / U15 | USB / UART | RUN / TP6 操作 |
-|---|---|---|---|
-| SafeOff | 斷開 / 關 | 斷開 / 斷開 | 兩者放開，檢查量測器、J3、輸出低電位與故障狀態。 |
-| Make | 吸合 / 關 | 斷開 / 斷開 | 只有 UF2 模式在上電前拉低 RUN 和 TP6。等接點彈跳結束。 |
-| Ramp | 吸合 / 開 | 斷開 / 斷開 | 確認 DUT_5V 上升且電流正常。UF2 模式繼續拉低兩線。 |
-| Sample | 吸合 / 開 | 接通 / 斷開 | 保持 TP6 為低，先放開 RUN，取樣後放開 TP6。用示波器確認時間。 |
-| UF2 | 吸合 / 開 | 接通 / 斷開 | 兩者都放開。比對目標 USB 路徑、寫入、確認重啟與重新列舉。 |
-| Active | 吸合 / 開 | 接通 / 按需 | 兩者放開，先確認受測板 I/O 電源正常才接 UART。 |
-| Isolate、Drain | 吸合後斷開 / 關 | 斷開 / 斷開 | 先斷資料，放開控制，關閉 U15，等電流下降再開 K2，確認放電。 |
-| Fault | 要求斷開 / 關 | 斷開 / 斷開 | 放開兩線，保留故障原因，問題消失後仍需明確確認。 |
+任何狀態都優先處理電氣故障、監測逾時與 Hub 重置。整個工作階段都接受停機及租約到期。先隔離 USB、UART，釋放下拉控制，再關 U15。電流衰減或達到 50 ms 上限便釋放 K2。Fault 必須確認安全並明確解除，解除後不自動啟動。控制器上限 300 mA，主機另須遵守更低的 USB 額度。
 
-U20、U21 第 10 腳為高時斷開。GP12、GP13 為高時透過 U22、U23 將目標訊號拉低，兩端共地。故障、量測錯誤或逾時時，不能無限等待 I²C。即使感測器失聯也要關閉 U15、斷資料，並在有限時間內釋放繼電器。控制器停滯靠看門狗恢復，Pi 停滯而 U7 仍正常則靠主機授權逾時。看門狗重置可能在量到電流之前釋放繼電器，須另外測試。
+## 直接接線流程
 
-首次試驗先用限流電源、假負載與示波器，再接 Pico。接點穩定時間先試 20 ms、電源有效後 RUN 再保持 20 ms、放開 RUN 後 TP6 再保持 10 ms，三者均需實測。先試 1 秒內 DUT_5V 低於 0.3 V，另量 Pico 3V3。不能只憑 U13 宣告已完全斷電。接回 J6、除錯器和持續高電位的 UART 後重測。進入 BOOTSEL 失敗時先斷資料再關電，避免盲目重複寫入。
+1. 啟動時辨識重置原因，只恢復診斷紀錄，輸出保持安全。看門狗、欠壓或原因未知時進入 Fault。Pi 每次啟動清除擴充器兩路輸出。確認 U13 資料有效、J3 ≥4 V、兩路 DUT 電源均低於 0.3 V 且看門狗已啟用。強制 BOOTSEL 回覆 `RP_REPLY_NO_BOOT_WIRE`。
+2. 先閉合 K2，U15 仍關閉，檢查提早帶電。開啟 U15 後限 100 ms 內取得有效新讀值。接通 USB，待目標 3V3 穩定才依要求接通 UART。燒錄和除錯期間持續續約，租約為兩秒。
+3. 斷電前 GP27 換算值達 3.0 V 且穩定 20 ms 才開始累計證據。繼電器釋放後 5 V 放電期限一秒。進入 SafeOff 尚無法證明冷啟動。
+4. 若不足 6 ms 即降到低電位，視為可疑。兩路電源均低且繼電器已開路後，開啟 GP27 上拉 20 ms，以**未乘二的 ADC 值**比對逐板校準區間。關上拉後等 10 ms。記錄兩路換算電壓均低於 300 mV 持續至少 500 ms，再驗線一次並等待穩定。施加上拉時不計入低電壓時間。
+5. 再次上電後，要在 Active 看到穩定高電位，且主機確認本輪 Hub 第 2 埠與裝置身分，才能計入。缺校準、斷線、取樣間隔達 3 ms、監測故障或 Hub 重置均使證據失效。未通過驗證的一般開機不計入冷啟動。兩次抽查無法排除中途短暫斷線，也無法證明 RAM 資料消失。
 
-[Pico 2 測試點](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) · [開關真值表](https://www.onsemi.com/download/data-sheet/pdf/fsusb42-d.pdf)
-
-## Draft B · 冷開機如何判定
-
-1. 依 U24 **第 2 埠**的 USB 路徑與裝置身分選擇 Pico。第 1 埠為 U7。不可直接選第一個序列埠或第一個 UF2 磁碟。集線器重置期間保留 J10 的獨立控制。
-2. [C11 模型](../../../firmware/README.md)使用換算後的 GP27 數據。≥3.0 V 算高，<0.30 V 算低，各需穩定 20 ms。切電當下確認高。驗證模式必須等 U13 已放電且看到 `RP_CYCLE_OFF_SEEN` 才能重新上電。進入 `RP_SAFE_OFF` 時 Pico 3V3 仍可能為高。
-3. 重新上電後需看到 `RP_CYCLE_PROVEN` 並確認韌體身分。缺值、過期、矛盾或中斷取樣均列為未驗證。記錄原始讀值與時間。若接點僅在斷電期間鬆脫，仍會造成誤判，需以治具導通及示波器交叉驗證。
-4. 分別測試 J6 持續驅動、外接探針、外部回灌、SENSE 斷線、集線器重置與看門狗中斷。保留故障證據，安全釋放控制，等候新指令。UART 要有最新的有效高電位才接通。
-
-租約 2 秒、UF2 上限 60 秒、監測逾時 50 ms 與各電流上限都是模型初值。主機須續租、監看列舉、執行各時期的可用電流額度。模型尚無 USB 協定堆疊和板級驅動，未完成無人實機驗證。
+6 ms 門檻、上拉區間、電壓及時序均待實測。以 20 kΩ 負載分別量測插拔探針時的 3V3 放電。若約超過 3 秒，佈線定案前重新評估放電硬體。[C11 模型](../../../firmware/README.zh-TW.md)

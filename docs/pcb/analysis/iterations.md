@@ -1,8 +1,8 @@
 [繁體中文](iterations.zh-TW.md)
 
-# How the design reached Draft B
+# How the design reached Draft C
 
-The early feasibility files also used the name Rev A. Here, **Rev A** means only the netlisted [KiCad project](../draft/revA/README.md). This history covers the feasibility work of 23 December 2026 and the design review through 26 December. The amounts are planning estimates with different inclusions.
+The early feasibility files also used the name Rev A. Here, **Rev A** means only the netlisted [KiCad project](../draft/revA/README.md). This history covers the feasibility work of 23 December 2026 and the design review through 28 December. The amounts are planning estimates with different inclusions.
 
 | Study | Findings | Disposition |
 |---|---|---|
@@ -21,3 +21,7 @@ The early feasibility files also used the name Rev A. Here, **Rev A** means only
 - U13 uses the DGST pack. The earlier DGSR listing required 17 pieces at that check. Verify orderable quantity and wastage at checkout.
 
 Sources include the integrated floorplan study, the Pico 2 simplification study and the RP2354A full-service estimate. See the [candidate list](parts.md), [cost model](cost.md), [hardware design guide](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf) and [switch data sheet](https://www.onsemi.com/download/data-sheet/pdf/fsusb42-d.pdf).
+
+## 2026-12-28 · Draft C
+
+C retains the target functions and adds independent resets. Direct wiring with a Pico Probe replaces the cradle for this build. Earlier amounts and harnesses above are historical. See [current estimate](cost.md).

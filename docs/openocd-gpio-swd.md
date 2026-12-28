@@ -1,8 +1,6 @@
 # Flash and debug over SWD from the Raspberry Pi's GPIO
 
-A Raspberry Pi 4 can flash and debug the RP2354A on RePlug, or a Pico 2, with OpenOCD and two GPIO pins. No debug probe is needed.
-
-**Status, 2026-12-26:** this method has not been tried on RePlug, which has not been built. The [Draft B schematic](pcb/draft/revB/schematic.pdf) connects the GPIOs directly to U7 and J11. Rev A lacks these connections. Disconnect J11 before Pi-driven SWD. Turn the DUT off before halting U7 because a halted CPU can leave an output asserted. A standalone Pico 2 trial uses a separate Pi setup with RePlug removed. The controller firmware is only a tested state machine so far, so it needs a Pico SDK project before there is a `replug.elf` to flash.
+On the [Draft C board](pcb/draft/revC/schematic.pdf), Pi GPIO SWD programs **U7 only**. Disconnect DUT power before halting U7. The Pico 2 DUT uses a separate USB Pico Probe on the Pi. A standalone GPIO-to-Pico experiment requires removing RePlug first. None of these steps has been bench-qualified here.
 
 ## Wiring
 
@@ -10,13 +8,13 @@ These are the default pins in Raspberry Pi's OpenOCD configuration.
 
 | Signal | Pi GPIO | Pi header pin | RP2354A on RePlug | Pico 2 |
 |---|---|---|---|---|
-| SWDIO | GPIO24 | 18 | U7 pin 25, also J11.3 | SWDIO debug pin |
-| SWCLK | GPIO25 | 22 | U7 pin 24, also J11.1 | SWCLK debug pin |
-| GND | | 20 | GND, also J11.2 | GND debug pin |
+| SWDIO | GPIO24 | 18 | U7 pin 25, also TP9 | SWDIO debug pin |
+| SWCLK | GPIO25 | 22 | U7 pin 24, also TP10 | SWCLK debug pin |
+| GND | | 20 | GND, also TP5 | GND debug pin |
 
 - The target needs its own power. RePlug takes it from the Pi's 5 V, and a Pico 2 takes it from USB.
 - Keep GPIO24 and GPIO25 free of other overlays and programs while OpenOCD runs.
-- Never connect a debug probe to J11 while the Pi is driving these pins.
+- Never connect a debug probe to TP9/10 while the Pi is driving these pins.
 
 ## OpenOCD
 
@@ -64,12 +62,11 @@ gdb-multiarch replug.elf
 
 ## With a debug probe
 
-This works on Rev A as drawn. Plug a Raspberry Pi Debug Probe into a Pi USB port and its 3-pin debug cable into J11, with RePlug powered:
+Draft C has no J11. Use a USB CMSIS-DAP Pico Probe on the Pico 2 DEBUG port for DUT recovery. Confirm the target, leave the probe UART and VCC open, and keep the host lease alive. This example is for the DUT image only.
 
-```
-openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg \
-  -c "adapter speed 5000" -c "program replug.elf verify reset exit"
-```
+~~~sh
+openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 1000" -c "program dut.elf verify reset exit"
+~~~
 
 ## How it works
 

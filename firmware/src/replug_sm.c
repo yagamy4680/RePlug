@@ -23,7 +23,7 @@ rp_config_t rp_default_config(void)
         .rail_min_mv = 4400,
         .rail_max_mv = 5500,
         .current_min_ua = 2000,
-        .current_max_ua = 350000,
+        .current_max_ua = 300000,
         .current_off_ua = 2000,
         .j3_min_mv = 4000,
     };
@@ -96,6 +96,9 @@ static void disconnect(rp_sm_t *sm, uint32_t now)
 {
     bool k2 = sm->out.k2_closed;
     if (powered(sm->state)) {
+        sm->first_low = false;
+        sm->sense = RP_WAIT_LOW;
+        sm->low_time_ms = 0;
         sm->cycle = io_live(sm) ? RP_CYCLE_WAS_ON : RP_CYCLE_NONE;
     }
     if (sm->out.u15_on) {
@@ -118,6 +121,8 @@ static void enter_fault(rp_sm_t *sm, rp_fault_t cause, uint32_t now)
         sm->last_end = RP_END_FAULT;
     }
     disconnect(sm, now);
+    sm->cycle = RP_CYCLE_NONE;
+    sm->sense = RP_WAIT_LOW;
     sm->fault = cause;
     enter(sm, RP_FAULT, now);
 }
@@ -145,14 +150,97 @@ static void take_measurement(rp_sm_t *sm, const rp_inputs_t *in)
     }
 }
 
+/* Never interpret a biased GP27 sample as a rail voltage. Test both ends of
+ * the low interval. Missing calibration permits no cold-start claim. */
+static void invalidate(rp_sm_t *sm)
+{
+    sm->cycle = RP_CYCLE_NONE;
+    sm->out.sense_pullup = false;
+    sm->sense = RP_WAIT_LOW;
+}
+
+static void off_evidence(rp_sm_t *sm, const rp_inputs_t *in)
+{
+    uint32_t now = in->now_ms;
+    bool low = in->io_mv >= 0 && in->io_mv < sm->cfg.io_off_mv;
+    bool off = measured(sm) && rail_low(sm) && !sm->out.k2_closed;
+    if (sm->sense == RP_WAIT_LOW) {
+        if (low && !sm->first_low) {
+            sm->first_low = true;
+            /* A disconnected 10 kOhm / 100 nF input falls in a few ms. */
+            if (!elapsed(now, sm->u15_off_ms, 6)) {
+                invalidate(sm);
+                return;
+            }
+        }
+        if (!off || !low || !sm->io_steady || sm->state != RP_SAFE_OFF) return;
+        if (sm->cfg.probe_min_mv <= 0 || sm->cfg.probe_max_mv <= sm->cfg.probe_min_mv ||
+            sm->cfg.probe_max_mv >= 3300) {
+            invalidate(sm);
+            return;
+        }
+        sm->sense = RP_PULSE;
+        sm->phase_ms = now;
+        sm->out.sense_pullup = true;
+        return;
+    }
+    if (!off) {
+        invalidate(sm);
+        return;
+    }
+    if (sm->sense == RP_PULSE || sm->sense == RP_RECHECK) {
+        if (!elapsed(now, sm->phase_ms, 20)) return;
+        sm->out.sense_pullup = false;
+        if (in->probe_mv < sm->cfg.probe_min_mv || in->probe_mv > sm->cfg.probe_max_mv) {
+            invalidate(sm);
+            return;
+        }
+        sm->phase_ms = now;
+        sm->sense = sm->sense == RP_PULSE ? RP_SETTLE : RP_RELEASE;
+        return;
+    }
+    if (sm->sense == RP_DWELL) {
+        if (!low) {
+            invalidate(sm);
+            return;
+        }
+        sm->low_time_ms = now - sm->phase_ms;
+        if (sm->low_time_ms >= 500) {
+            sm->sense = RP_RECHECK;
+            sm->phase_ms = now;
+            sm->out.sense_pullup = true;
+        }
+        return;
+    }
+    /* More than nine time constants of the nominal unloaded filter. */
+    if (!elapsed(now, sm->phase_ms, 10)) return;
+    if (!low) {
+        invalidate(sm);
+    } else if (sm->sense == RP_SETTLE) {
+        sm->sense = RP_DWELL;
+        sm->phase_ms = now;
+    } else {
+        sm->sense = RP_WAIT_LOW;
+        sm->cycle = RP_CYCLE_OFF_SEEN;
+    }
+}
+
 static void track_io(rp_sm_t *sm, const rp_inputs_t *in)
 {
-    int8_t level = 0;
-    if (in->io_mv >= sm->cfg.io_on_mv) {
-        level = 1;
-    } else if (in->io_mv < sm->cfg.io_off_mv) {
-        level = -1;
+    bool gap = elapsed(in->now_ms, sm->last_step_ms, 3);
+    sm->last_step_ms = in->now_ms;
+    if (gap || in->hub_reset) {
+        invalidate(sm);
+        sm->io_steady = false;
+        sm->io_since_ms = in->now_ms;
     }
+    if (sm->out.sense_pullup || sm->sense == RP_SETTLE || sm->sense == RP_RELEASE) {
+        off_evidence(sm, in);
+        return;
+    }
+    int8_t level = 0;
+    if (in->io_mv >= sm->cfg.io_on_mv) level = 1;
+    else if (in->io_mv >= 0 && in->io_mv < sm->cfg.io_off_mv) level = -1;
     if (level != sm->io_level) {
         sm->io_level = level;
         sm->io_steady = false;
@@ -161,23 +249,23 @@ static void track_io(rp_sm_t *sm, const rp_inputs_t *in)
     if (elapsed(in->now_ms, sm->io_since_ms, sm->cfg.io_settle_ms)) {
         sm->io_steady = true;
     }
-
-    if (!in_session(sm->state)) {
-        if (sm->cycle == RP_CYCLE_WAS_ON && level < 0 && sm->io_steady) {
-            sm->cycle = RP_CYCLE_OFF_SEEN;
-        }
-    } else if (io_live(sm)) {
-        if (sm->cycle == RP_CYCLE_OFF_SEEN) {
+    if (sm->cycle == RP_CYCLE_WAS_ON && !in_session(sm->state)) {
+        off_evidence(sm, in);
+    } else if (sm->cycle == RP_CYCLE_OFF_SEEN) {
+        if (!powered(sm->state) && (level != -1 || !rail_low(sm))) invalidate(sm);
+        else if (sm->state == RP_ACTIVE && io_live(sm) && sm->out.usb_connect &&
+                 sm->session != 0 && in->matched_session == sm->session)
             sm->cycle = RP_CYCLE_PROVEN;
-        } else if (sm->cycle == RP_CYCLE_WAS_ON) {
-            sm->cycle = RP_CYCLE_NONE; /* powered again without reading low */
-        }
+    } else if (sm->cycle == RP_CYCLE_PROVEN && !io_live(sm)) {
+        invalidate(sm);
     }
 }
 
 /* The fault rule: causes that apply in every state (G8). */
 static rp_fault_t common_fault(const rp_sm_t *sm, const rp_inputs_t *in)
 {
+    if (in->hub_reset) return RP_FAULT_HUB_RESET;
+    if (in_session(sm->state) && !in->watchdog_armed) return RP_FAULT_WATCHDOG_LOST;
     if (in->switch_fault) {
         return RP_FAULT_SWITCH;
     }
@@ -199,11 +287,12 @@ static rp_fault_t supply_fault(const rp_sm_t *sm, const rp_inputs_t *in)
         return RP_FAULT_J3_LOST;
     }
     if (sm->state == RP_MAKE) {
-        return rail_low(sm) ? RP_FAULT_NONE : RP_FAULT_RAIL_EARLY;
+        return rail_low(sm) && sm->io_level < 0 ? RP_FAULT_NONE : RP_FAULT_RAIL_EARLY;
     }
     if (sm->rail_mv > sm->cfg.rail_max_mv) {
         return RP_FAULT_RAIL_HIGH;
     }
+    if (sm->current_ua > sm->cfg.current_max_ua) return RP_FAULT_CURRENT;
     if (sm->state == RP_RAMP) {
         return RP_FAULT_NONE; /* low rail and inrush are bounded by the timeout */
     }
@@ -218,6 +307,8 @@ static rp_reply_t start(rp_sm_t *sm, const rp_inputs_t *in, bool bootsel)
     if (sm->state != RP_SAFE_OFF) {
         return RP_REPLY_WRONG_STATE;
     }
+    if (bootsel && !sm->cfg.boot_wire) return RP_REPLY_NO_BOOT_WIRE;
+    if (sm->out.sense_pullup || sm->sense != RP_WAIT_LOW) return RP_REPLY_OFF_CHECK_PENDING;
     /* FAULT_N, ALERT_N and monitor age were checked by common_fault(). */
     if (!sm->monitor_seen) {
         return RP_REPLY_NO_MEASUREMENT;
@@ -225,9 +316,12 @@ static rp_reply_t start(rp_sm_t *sm, const rp_inputs_t *in, bool bootsel)
     if (in->j3_mv < sm->cfg.j3_min_mv) {
         return RP_REPLY_NO_J3;
     }
-    if (!rail_low(sm)) {
+    if (!rail_low(sm) || sm->io_level >= 0) {
         return RP_REPLY_RAIL_NOT_LOW;
     }
+    if (!in->watchdog_armed) return RP_REPLY_WATCHDOG_REQUIRED;
+    if (sm->cycle == RP_CYCLE_WAS_ON) return RP_REPLY_OFF_CHECK_PENDING;
+    if (++sm->session == 0) sm->session = 1;
     sm->bootsel = bootsel;
     sm->last_end = RP_END_NONE;
     sm->lease_from_ms = in->now_ms;
@@ -245,7 +339,7 @@ static rp_reply_t reset_fault(rp_sm_t *sm, const rp_inputs_t *in)
                      in->j3_mv < sm->cfg.j3_min_mv) &&
                    !sm->out.k2_closed &&
                    elapsed(in->now_ms, sm->k2_open_ms, sm->cfg.relay_release_ms) &&
-                   measured(sm) && rail_low(sm);
+                   measured(sm) && rail_low(sm) && sm->io_level < 0;
     if (!cleared) {
         return RP_REPLY_CAUSE_PRESENT;
     }
@@ -370,9 +464,30 @@ static void run_state(rp_sm_t *sm, uint32_t now)
     }
 }
 
-void rp_init(rp_sm_t *sm, const rp_config_t *cfg, uint32_t now_ms)
+static uint32_t seal(uint32_t state, uint32_t fault, uint32_t session)
 {
+    return 0x52504331u ^ (state << 8) ^ fault ^ session;
+}
+
+rp_scratch_t rp_snapshot(const rp_sm_t *sm)
+{
+    return (rp_scratch_t){sm->state, sm->fault, sm->session,
+                          seal(sm->state, sm->fault, sm->session)};
+}
+
+void rp_init(rp_sm_t *sm, const rp_config_t *cfg, uint32_t now_ms,
+             rp_reset_t reason, const rp_scratch_t *saved)
+{
+    rp_scratch_t prior = saved ? *saved : (rp_scratch_t){0};
+    bool valid = saved && prior.state < RP_STATE_COUNT &&
+        prior.fault <= RP_FAULT_DISCHARGE_TIMEOUT &&
+        prior.seal == seal(prior.state, prior.fault, prior.session);
     *sm = (rp_sm_t){
+        .reset_reason = reason,
+        .prior = prior,
+        .prior_valid = valid,
+        .session = valid ? prior.session : 0,
+        .last_step_ms = now_ms,
         .cfg = cfg != NULL ? *cfg : rp_default_config(),
         .state = RP_SAFE_OFF,
         .monitor_ok = true, /* grace: one monitor timeout for a first sample */
@@ -383,6 +498,14 @@ void rp_init(rp_sm_t *sm, const rp_config_t *cfg, uint32_t now_ms)
         .switched_ms = now_ms,
         .io_since_ms = now_ms,
     };
+    if (sm->cfg.current_max_ua > 300000) sm->cfg.current_max_ua = 300000;
+    if (reason != RP_POWER_ON || (valid && prior.fault != RP_FAULT_NONE)) {
+        rp_fault_t cause = reason == RP_WATCHDOG_RESET ? RP_FAULT_WATCHDOG :
+                           reason == RP_BROWNOUT_RESET ? RP_FAULT_BROWNOUT :
+                           RP_FAULT_UNCERTAIN_RESET;
+        enter_fault(sm, cause, now_ms);
+        sm->last_end = RP_END_FAULT;
+    }
 }
 
 void rp_step(rp_sm_t *sm, const rp_inputs_t *in)
