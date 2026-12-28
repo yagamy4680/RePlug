@@ -7,7 +7,8 @@ flowchart TD
   P["Pi 4B · USB-C PSU"] --> H["J10 · 5 V"]
   P --> E["J10 · 3.3 V"]
   E --> ID["U9 · ID EEPROM"]
-  E --> J9["J9 · Qwiic"]
+  E --> U26["U26 · MCP23008"]
+  E --> F["F1 · 100 mA hold"] --> J9["J9 · Qwiic"]
   H --> U25["U25 · HUB_3V3"]
   U25 --> U24["U24 · USB2514Bi"]
   H --> BZ["R59 → BZ1 → Q3"]
@@ -33,17 +34,17 @@ flowchart TD
 
 **P2 · Enable sequence.** U15 pin 3 has a 10 kΩ pull-down. Q2 has a gate pull-down. K2 is the non-latching 5 V G6S-2F, with 1 positive and 12 switched to ground. D8 cathode goes to PI_5V. Use COM 4 to NO 5 only. Leave 3 and the second pole open. Check coil polarity and release with the flyback diode fitted. A controller reset requests both devices off together. The software sequence cannot be guaranteed on abrupt power loss.
 
-**P3 · Limit and measure.** R20 = 150 kΩ, 1% is a provisional conservative trip setting, roughly 0.38 A nominal from TI's curve. It may trip before 500 mA. Review the min/max curves, tolerance, cable drop and inrush before increasing it. Limit total operating load to the lower of the configured USB allowance, remaining Pi USB budget and validated board limit. Budget no more than 100 mA before USB 2.0 configuration and 500 mA afterward only if permitted. Hardware overcurrent protection does not enforce enumeration limits.
+**P3 · Limit and measure.** Keep R20 at 150 kΩ. The review estimates a trip range of 321–408 mA, nominal 366 mA, from the TI equations. Test every board. Cap the controller at 300 mA total including J8 and local loads. The host must also enforce a 100 mA pre-configuration budget and the lower of authorised USB current, Pi headroom and board limit. U15 and the model cannot enforce USB enumeration policy.
 
-U13 at 0x40 reads the supply side on pin 10 and DUT side on pins 9 and 8. At 0.5 A, the 20 mΩ shunt drops 10 mV and dissipates 5 mW. Route a Kelvin pair from its pads. At 25 µA per current count, CAL = 0.00512 / (0.000025 × 0.020) = 10240. Subtract the measured empty-port baseline when estimating DUT current. R28 alone draws 5 mA at 5 V. A 1 kΩ bleed takes about 2.81 RC to fall from 5 V to 0.3 V for an ideal capacitor. Verify the actual time under load. GP26 monitors **J3** through a 100 kΩ / 100 kΩ divider with 100 nF. It cannot prove that the target 3.3 V rail is dead.
+U13 at 0x40 reads the supply side on pin 10 and DUT side on pins 9 and 8. At 0.5 A, the 20 mΩ shunt drops 10 mV and dissipates 5 mW. Route a Kelvin pair from its pads. At 25 µA per current count, CAL = 0.00512 / (0.000025 × 0.020) = 10240. Subtract the measured empty-port baseline when estimating DUT current. R28 alone draws 5 mA at 5 V. A 1 kΩ bleed takes about 2.81 RC to fall from 5 V to 0.3 V for an ideal capacitor. Verify the actual time under load. GP26 monitors **J3** through a 10 kΩ / 10 kΩ divider with 100 nF. It cannot prove that the target 3.3 V rail is dead.
 
-**P4 · Controller supply.** U4 converts PI_5V to CTRL_3V3. Verify dissipation at maximum measured current. U7 uses the in-package 2 MiB flash and the internal core converter. Pins 49, 48, 50, 47 and 46 are VIN, LX, FB, PGND and filtered AVDD. Pin 61 is grounded. C6 is input bypass, C7 output, C9 follows R3. Confirm the marked L1 terminal, paste and placement rotation against the reference and reel. C17 serves pins 53 and 54. The core loop, ground vias, crystal load and local bypass distances require a routed review.
+**P4 · Controller supply.** U4 converts PI_5V to CTRL_3V3. Verify dissipation at maximum measured current. U7 uses the in-package 2 MiB flash and the internal core converter. Pins 49, 48, 50, 47 and 46 are VIN, LX, FB, PGND and filtered AVDD. Pin 61 is grounded. C6 is input bypass, C7 output, C9 follows R3. Confirm the marked L1 terminal, paste and placement rotation against the reference and reel. C17 serves pins 53 and 54. The core loop, ground vias, crystal load and local bypass distances require a routed review. L1.1 (dot) goes to CORE_1V1, L1.2 to LX. C19 is 4.7 µF by U7.23. Give C9 its own ground via during routing.
 
-**P5 · Four-layer intent.** L1 signal and parts, L2 uninterrupted reference, L3 power distribution and slow signals, L4 service signals and ground. Obtain the actual stack-up before calculating 90 Ω differential geometry. Keep D2 and D3 inline, no T stubs or plane cuts, and route away from LX. Confirm reverse current into J3, rail discharge, UART and SWD leakage on the bench.
+**P5 · Four-layer intent.** L1 signal and parts, L2 continuous reference except the L1/LX keepout, L3 power distribution and slow signals, L4 service signals and ground. Obtain the actual stack-up before calculating 90 Ω differential geometry. Keep D2 and D3 inline, no T stubs or plane cuts, and route away from LX. Confirm reverse current into J3, rail discharge, UART and SWD leakage on the bench.
 
 [Hardware design guide](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf) · [TPS25221 §§9.5 and 10](https://www.ti.com/lit/ds/symlink/tps25221.pdf) · [INA226](https://www.ti.com/lit/ds/symlink/ina226.pdf) · [G6S drawing, page 6](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6s.pdf) · [AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf)
 
-## Draft B · Hub and sensing
+## Draft C · Hub and sensing
 
 U25 is a second AP2112K, fed by J10. Microchip's high-speed configured figures for USB2514Bi give 85 mA maximum base plus 25 mA for the second active port. At 110 mA the extra regulator dissipates about 0.187 W at 5.0 V or 0.215 W at 5.25 V. At the same 5 V, sharing U4 would add that dissipation beside the controller. Keep U25 separate for this draft. Measure both regulators during sustained transfers in a fanless stack. Check output capacitance under bias and allow for the Pi, camera, sensor, K2, BZ1 and other USB loads. The 110 mA figure covers only the hub IC.
 
@@ -54,8 +55,10 @@ U25 is a second AP2112K, fed by J10. Microchip's high-speed configured figures f
 | Timing | Y3 is 24 MHz with CL = 18 pF. C28/C29 use 27 pF as a starting estimate with 9 pF pin and trace parasitic per side. Measure startup and frequency. R47 is 12 kΩ, 1% to ground. |
 | Bypass | C30–35 at the six supply pins, C36 shared 1 µF. C37/C38 are separate 100 nF CRFILT and PLLFILT capacitors. Ground pin 11 and exposed pad 37. |
 | Buzzer | Q3 switches at 2048 Hz, initially 50% duty, short tones. PI_5V can exceed the sounder's 5 V operating limit. R59 18 Ω, 1206 limits current, D9 clamps reverse voltage. Test the actual differential waveform, temperature and sound before fixing the value. |
-| ADC | GP27 reads half of J7.3. At 3.3 V, 16.5 µA passes through the divider. The 50 kΩ equivalent and 100 nF give τ = 5 ms with a driven input, about 10 ms with an open lead. Compare GP26 and GP27 to scope traces, including channel switching, leakage and load removal. |
+| ADC | R29/30 and R39/40 use 10 kΩ / 10 kΩ and 100 nF. At 3.3 V the divider draws 165 µA. The driven 5 kΩ equivalent gives 0.5 ms, about 1 ms open. Check 0.3, 3.0 and 3.3 V and the GP27 pull-up response on every board. |
 
-**Bench power limitation.** U24 declares self-power, but J4 uses switched upstream VBUS. PRTPWR2 cannot remove that supply and OCS2 does not report a local trip. J3 inrush must include the switched branch if it comes up early. Keep the DUT off until the hub is ready. Verify the upstream allowance, actual cable drop and unconfigured current separately. The existing model's 350 mA ceiling cannot enforce a 100 mA pre-configuration allowance. Use the fixed Pi fixture only. Revisit power switching and descriptors before any wider use.
+**Bench power limitation.** U24 declares self-power, but J4 uses switched upstream VBUS. PRTPWR2 cannot remove that supply and OCS2 does not report a local trip. J3 inrush must include the switched branch if it comes up early. Keep the DUT off until the hub is ready. Verify the upstream allowance, actual cable drop and unconfigured current separately. The existing model's 300 mA ceiling cannot enforce a 100 mA pre-configuration allowance. Use the fixed Pi fixture only. Revisit power switching and descriptors before any wider use.
 
 [USB251xB/xBi, DS00001692E](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/USB251xB-xBi-Data-Sheet-DS00001692.pdf) · [USB2514B checklist, DS00004541A](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DesignChecklist/USB2512B-Hardware-Design-Checklist-00004541.pdf) · [RP2350 family](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf) · [GPIO overlays](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)
+
+**J9 exposure.** F1 sits between PI_3V3 and J9.2. It holds 100 mA and has a 300 mA trip rating with a delay. Measure drop and recovery on a current-limited fixture. A host reset remains possible. F1 cannot prevent signal backfeed. U26.9 high discharges C39 via Q4 and R63 (330 Ω). U26.10 high pulls CTRL_RUN low via Q5.

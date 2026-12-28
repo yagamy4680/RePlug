@@ -46,6 +46,9 @@ typedef enum {
     RP_REPLY_NO_MEASUREMENT,  /* preflight: monitor has not reported yet */
     RP_REPLY_NO_J3,           /* preflight: no supply on J3 */
     RP_REPLY_RAIL_NOT_LOW,    /* preflight: DUT_5V is not discharged */
+    RP_REPLY_NO_BOOT_WIRE,
+    RP_REPLY_WATCHDOG_REQUIRED,
+    RP_REPLY_OFF_CHECK_PENDING,
     RP_REPLY_CAUSE_PRESENT    /* fault reset refused */
 } rp_reply_t;
 
@@ -61,6 +64,11 @@ typedef enum {
     RP_FAULT_RAIL_LOW,
     RP_FAULT_CURRENT,
     RP_FAULT_CURRENT_DECAY,     /* current still flowing with U15 off */
+    RP_FAULT_WATCHDOG,
+    RP_FAULT_BROWNOUT,
+    RP_FAULT_UNCERTAIN_RESET,
+    RP_FAULT_WATCHDOG_LOST,
+    RP_FAULT_HUB_RESET,
     RP_FAULT_DISCHARGE_TIMEOUT
 } rp_fault_t;
 
@@ -69,8 +77,8 @@ typedef enum {
 typedef enum {
     RP_CYCLE_NONE,     /* no evidence */
     RP_CYCLE_WAS_ON,   /* 3V3 was live when power was cut; not seen low yet */
-    RP_CYCLE_OFF_SEEN, /* then read low; the wire is still to be confirmed */
-    RP_CYCLE_PROVEN    /* then live again in this session */
+    RP_CYCLE_OFF_SEEN, /* both low, dwell and wire checks passed */
+    RP_CYCLE_PROVEN    /* live again and host matched this session */
 } rp_cycle_t;
 
 /* Why the last session ended. This does not say that Pico 3V3 is off. */
@@ -83,6 +91,9 @@ typedef enum {
 } rp_end_t;
 
 typedef struct {
+    bool boot_wire;          /* false for direct wiring */
+    int32_t probe_min_mv;    /* raw GP27 ADC, calibrated per board */
+    int32_t probe_max_mv;    /* zero bounds disable cold-start credit */
     /* From sequence.md, "subject to verification". */
     uint32_t make_settle_ms;       /* 20 */
     uint32_t run_hold_ms;          /* 20, after valid power */
@@ -111,6 +122,10 @@ typedef struct {
 typedef struct {
     uint32_t now_ms;        /* free running, may wrap */
     rp_cmd_t cmd;
+    bool     watchdog_armed;
+    bool     hub_reset;       /* latched event since the previous step */
+    uint32_t matched_session; /* host verified expected hub port AND device, 0 = no match */
+    int32_t  probe_mv;        /* raw GP27 during pull-up, no divider correction */
     bool     switch_fault;  /* U15 FAULT_N low, or latched low since last step */
     bool     monitor_alert; /* U13 ALERT_N low, or latched low since last step */
     bool     monitor_new;   /* a U13 read completed since the last step */
@@ -123,6 +138,7 @@ typedef struct {
 /* Logical levels; true is the active meaning. When turning things off, apply
  * in this order: usb, uart, run/boot, u15, k2. See README.md for the pins. */
 typedef struct {
+    bool sense_pullup; /* enable only while K2 and U15 are off */
     bool usb_connect;
     bool uart_connect;
     bool run_low;
@@ -131,8 +147,30 @@ typedef struct {
     bool k2_closed;
 } rp_outputs_t;
 
+typedef enum {
+    RP_POWER_ON, RP_WATCHDOG_RESET, RP_BROWNOUT_RESET, RP_UNKNOWN_RESET
+} rp_reset_t;
+
+/* Four 32-bit watchdog scratch words. The adapter writes the seal last. */
+typedef struct {
+    uint32_t state, fault, session, seal;
+} rp_scratch_t;
+
+typedef enum {
+    RP_WAIT_LOW, RP_PULSE, RP_SETTLE, RP_DWELL, RP_RECHECK, RP_RELEASE
+} rp_sense_t;
+
 typedef struct {
     rp_config_t  cfg;
+    rp_reset_t   reset_reason;
+    rp_scratch_t prior;
+    bool         prior_valid;
+    uint32_t     session;
+    uint32_t     low_time_ms;  /* measured uninterrupted interval, before recheck */
+    rp_sense_t   sense;
+    uint32_t     phase_ms;
+    uint32_t     last_step_ms;
+    bool         first_low;
     rp_state_t   state;
     rp_outputs_t out;
     rp_reply_t   reply;     /* answer to the command in the last step */
@@ -161,7 +199,10 @@ typedef struct {
 } rp_sm_t;
 
 rp_config_t rp_default_config(void);
-void rp_init(rp_sm_t *sm, const rp_config_t *cfg, uint32_t now_ms);
+/* Specify the hardware cause explicitly. An unknown cause starts latched off. */
+void rp_init(rp_sm_t *sm, const rp_config_t *cfg, uint32_t now_ms,
+             rp_reset_t reason, const rp_scratch_t *saved);
+rp_scratch_t rp_snapshot(const rp_sm_t *sm);
 /* Never blocks. Call at least every millisecond or so. */
 void rp_step(rp_sm_t *sm, const rp_inputs_t *in);
 

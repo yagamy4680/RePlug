@@ -1,41 +1,33 @@
-# Draft B · Pi 4B and Pico 2
+[繁體中文](README.zh-TW.md)
 
-[Dimensioned plan](revB/placement.svg) · [Print at 100% on A4](../draft/revB/fit-1to1.pdf) · [Mechanical dimensions](../design/mechanical.md) · [Bench connections](../../assembly/README.md)
+# Draft C · Pi 4B and Pico 2 assembly review
 
-These views show the proposed assembly. Body sizes, plugs, probe hardware and cable bends are approximate. Use the board drawing and real mating parts for measurements.
+[Dimensioned plan](revC/placement.svg) · [A4 paper fit](../draft/revC/fit-1to1.pdf) · [Mechanical dimensions](../design/mechanical.md) · [Bench guide](../../assembly/README.md)
+
+## B · Direct harness for this revision
+
+[![Top view of the Pi, RePlug, Pico Probe and Pico 2 with cable ends and pin numbers](revC/wiring-b.svg)](revC/wiring-b.svg)
+
+Use a Pico 2 with fitted headers and DEBUG connector. J4 alone supplies the target. Insulate the loose J7.4 lead. Use a separate Pi USB port for Pico Probe and leave its UART and supply disconnected. Verify the actual pin numbers under the latches. J6, J7 and J9 accept the same plug and have different pin 2 functions. [A · Future cradle](revC/wiring-a.svg) illustrates an alternative with an underside TP6 contact. There is no cradle in this build.
 
 ## KiCad board views
 
-These two views come from the [Draft B PCB and STEP models](../draft/revB/README.md#open-the-board-in-3d). Use them for connector orientation and pin positions. The separate stack views below show cables and the Pi.
-
-| [Component side](revB/kicad-top.jpg) | [Rear socket](revB/kicad-bottom.jpg) |
+| [Top](revC/kicad-top.jpg) | [Rear](revC/kicad-bottom.jpg) |
 |---|---|
-| ![Top with J3, J4, J5 and BZ1](revB/kicad-top.jpg) | ![Bottom with the 40-position J10 socket](revB/kicad-bottom.jpg) |
+| ![Component side showing the front notch, J12 and the edge connectors](revC/kicad-top.jpg) | ![Bottom with J10](revC/kicad-bottom.jpg) |
 
-## Console and camera
+[Open the project in 3D](../draft/revC/README.md#3d-models). These KiCad renders show orientation. Use the footprint and vendor drawings for measurement. Local connector, sounder and IC models approximate the envelopes. Cables and the Pi appear in the wiring drawing.
 
-![Front of the stack with a CP2102 adapter and the camera ribbon through the notch](revB/console-camera.jpg)
+![Draft C board dimensions with the rear header projected on the front](revC/placement.svg)
 
-J5 exposes five positions. Only the three middle contacts connect. The example assumes a 16 mm wide CP2102 adapter. Check the adapter, its USB lead, Pi power plug and micro-HDMI cables together. J9, J6 and J7 are shown unplugged here. Try all three side-entry plugs with the adapter attached. Install the camera ribbon first, then lower the board around it. The 5 × 20 mm opening gives no room to operate the latch.
+## Fit before layout
 
-## Board and fasteners
-
-![Stack seen from the left with the front edge cut and four mounting points](revB/stack.jpg)
-
-The USB-C upstream and USB-A target ports face left. From left to right at the front are J5, J9, J6, the camera slot and J7. J8 faces up beside the slot. Check the two right-hand screw heads, bare J12 holes, J10 contact depth and Pi PoE pins on the [fit sheet](../draft/revB/fit-1to1.pdf). Check clearance under the board separately. The open bench assumes no fan.
-
-## Pico 2 example
-
-![Reference wire directions from the Pi 4B through RePlug to a shared Pico 2 cradle](revB/pico2-wiring.jpg)
-
-The cyan loop connects the Pi to J3. Amber connects J4 to Pico USB. Violet carries J6 UART. Red carries J7 control and sensing. The dark Pi power lead ends outside the illustrated run. J8, J9 and J11 are open. The holder represents the [shared fixture](../../assembly/README.md#one-shared-cradle). Its internal harness and TP6 compression still need a mechanical design.
+1. Print at actual size and verify the 58 × 49 mm mounting pattern. Use four round M2.5 spacers with a nominal 12 mm gap. Check H1/H2 against J10 and the PoE pins. Measure engagement without forcing the board down.
+2. Fit the CSI ribbon first. Pass its stiffener through the 5 × 20 mm notch. Check J8 and the screw heads. Try J5 with the actual serial adapter, Pi power, HDMI and the three SH plugs installed. Keep J8 empty in operation.
+3. Fit J3, J4, the probe USB plug, Ethernet and both SH leads together. Check strain, latch access and the bend toward the DUT. Test that a loose SWD lead cannot touch the J12 holes.
 
 ## Pi 4B port order
 
-![Right side seen from outside the Pi with black USB, blue USB and RJ45 from left to right](revB/pi4b-ports.jpg)
+![Pi side elevation with black USB, blue USB and Ethernet](revB/pi4b-ports.jpg)
 
-In this side view **RJ45 is on the right**, nearest the 40-pin connector. The black USB pair on the left is nearest the power edge. In the top view with the header above the board, the order from top to bottom is RJ45, blue USB 3.0, black USB 2.0. The example takes the upper black socket. Check the Ethernet plug latch and shield against the board at H2. The [estimated 1.6 mm lateral gap](../design/mechanical.md#pi-4b-right-edge) has no tolerance allowance.
-
-## Earlier views
-
-[Draft A plan](placement.svg) · [Stack](stack.jpg) · [Cable example](pico2-wiring.jpg) · [Port order](pi4b-ports.jpg). Keep the former images for comparison. Use the Draft B wiring table for the changed J7 pinout.
+This earlier view is retained only for the Pi port order. **RJ45 is nearest the 40-pin header.** From there toward the Pi power edge come blue USB 3.0 and black USB 2.0. Verify the estimated 1.6 mm side gap at the RJ45 shield on a physical stack. The [earlier stack](revB/stack.jpg) and [console example](revB/console-camera.jpg) show the unchanged edge positions. Use the C drawings for J12, reset logic, component positions and all wiring.
