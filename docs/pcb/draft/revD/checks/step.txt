@@ -1,0 +1,6 @@
+KiCad STEP import. CadQuery 2.7.0
+172 component groups excluding PCB, 14706 pairs
+1 AABB overlaps > 0.001 mm on all axes. No solid intersection above 0.0001 mm^3.
+Nominal component models only. Standard-library parts represented by visual_proxies.py.
+Envelope Z in mm relative to bottom of PCB: -8.59 to 16.2
+Excludes the Pi, solder, mating plugs, jumper cap, ribbon, cable bends and tolerance.

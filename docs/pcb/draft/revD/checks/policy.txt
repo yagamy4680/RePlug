@@ -1,0 +1,5 @@
+ok  I2C  arbitration, lease wrap, stale command, isolation, loss of EXT
+ok  HID  arbitration, lease wrap, stale command, isolation, loss of EXT
+ok  all 256 route masks
+ok  service budget, disconnected Pi, hub reset, fault, frame lengths and padding
+passed  835 command expectations plus state and framing assertions

@@ -1,0 +1,44 @@
+Connector,Pin,Net,Equivalent Cortex-10 contact,Harness / reference
+J11,1,PICO_CLK,,SWCLK to Pico SWD 1
+J11,2,GND,,GND
+J11,3,PICO_IO,,SWDIO to Pico SWD 3
+J13,1,NC,,Reserved
+J13,2,NC,,Reserved
+J13,3,TARGET_3V3,1,Target 3V3 input only
+J13,4,ARM_IO,2,Bidirectional
+J13,5,GND,3,GND
+J13,6,ARM_CLK,4,Probe clock output
+J13,7,GND,5,GND
+J13,8,ARM_SWO,6,SWO tap TP16 only
+J13,9,NC,7,KEY / open
+J13,10,NC,8,TDI open
+J13,11,GND,9,Ground at probe
+J13,12,RUN_LOW,10,Open collector nRESET
+J13,13,DUT_RX,,Probe TX to DUT RX
+J13,14,DUT_TX,,DUT TX to probe RX
+J16,1,LIMITED,,Host through U15
+J16,2,K2_FEED,,Common to K2.4
+J16,3,EXT_LIM,,External through U28
+J6,1,GND,,GND
+J6,2,DUT_RX,,"To Pico GP1, physical pin 2"
+J6,3,DUT_TX,,"From Pico GP0, physical pin 1"
+J6,4,GND,,GND
+J7,1,GND,,GND
+J7,2,RUN_LOW,,RUN pin 30
+J7,3,TARGET_3V3,,3V3 sense pin 36
+J7,4,BOOT_LOW,,Insulate on Pico 2
+J8,1,DUT_5V,,Switched 5 V OUT
+J8,2,GND,,GND
+J12,1,UART_SEL,,Shared GP15
+J12,2,DAP_CLK,,Shared GP16
+J12,3,DAP_IO,,Shared GP17
+J12,4,SWD_OE_N,,Shared GP18
+J12,5,SWD_SEL,,Shared GP19
+J12,6,CDC_TX,,Shared GP20
+J12,7,CDC_RX,,Shared GP21
+J12,8,EXT_EN,,Shared GP22
+J12,9,P3_EN,,Shared GP23
+J12,10,P3_OE_N,,Shared GP24
+J12,11,BOOT2_REQ,,Shared GP25
+J12,12,EXT_ADC,,Shared GP28
+J12,13,P3_FLT_N,,Shared GP29

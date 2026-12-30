@@ -1,0 +1,22 @@
+U26 pad,MCP23008-E/ML pin,Status,Draft D use,Net,U26 direction,Function,Key connection,Review note
+1,A2,Strap,Address bit A2,GND,In,Address,GND,All low selects address 0x20.
+2,A1,Strap,Address bit A1,GND,In,Address,GND,All low selects address 0x20.
+3,A0,Strap,Address bit A0,GND,In,Address,GND,All low selects address 0x20.
+4,RESET_N,Dedicated,Expander reset,EXP_RST_N,In,Active low,R60 to PI_3V3,10 kOhm external pull-up. A Pi reboot may retain both outputs.
+5,NC,NC,Package NC,NC,None,None,None,Leave open.
+6,NC,NC,Package NC,NC,None,None,None,Leave open.
+7,INT,NC,Interrupt unused,NC,Out,INT,None,No host interrupt.
+8,NC,NC,Package NC,NC,None,None,None,Leave open.
+9,GP0,Assigned,Hub reset,HUB_REQ,Out,Active high,Q4.1 to Q4.3 via R63 to U24.26,R61 gate pull-down. Clear OLAT before enabling outputs.
+10,GP1,Assigned,U7 reset,CTRL_REQ,Out,Active high,Q5.1 to Q5.3 to U7.26,R62 gate pull-down. Clear OLAT before enabling outputs.
+11,GP2,NC,Unused GPIO,NC,Unassigned,GPIO,None,Keep as input. No breakout.
+12,GP3,NC,Unused GPIO,NC,Unassigned,GPIO,None,Keep as input. No breakout.
+13,GP4,NC,Unused GPIO,NC,Unassigned,GPIO,None,Keep as input. No breakout.
+14,GP5,NC,Unused GPIO,NC,Unassigned,GPIO,None,Keep as input. No breakout.
+15,GP6,NC,Unused GPIO,NC,Unassigned,GPIO,None,Keep as input. No breakout.
+16,GP7,NC,Unused GPIO,NC,Unassigned,GPIO,None,Keep as input. No breakout.
+17,VSS,Ground,Return,GND,Return,Ground,RePlug GND,
+18,VDD,Power,Expander power,PI_3V3,Supply in,3.3 V,J10.1 and J10.17,C42 100 nF to ground.
+19,SCL,Shared,ID and sensor bus,ID_SC,In,I2C SCL,"J10.28, J9.4 and U9.6",Shared pull-ups R10 and R11. A stuck sensor can block resets.
+20,SDA,Shared,ID and sensor bus,ID_SD,I/O,I2C SDA,"J10.27, J9.3 and U9.5",Shared pull-ups R10 and R11. A stuck sensor can block resets.
+21,EP,Ground,Exposed pad,GND,Return,Ground,RePlug GND,QFN-20 centre pad.

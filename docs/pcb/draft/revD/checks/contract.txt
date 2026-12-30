@@ -1,0 +1,28 @@
+195 footprints, 172 populated, 50 candidate part numbers
+703 numbered pads, 690 distinct ref/pin matches
+127 named nets, 63 explicit NC nets
+127 complete signal groups and 63 explicit NC pins match the review map
+No routed segments, tracks, vias or copper pours. 74 rear components including J10.
+U15.1 to C21.1: 1.668 mm centre to centre
+U13.6 to C23.1: 1.499 mm centre to centre
+U20.1 to C25.1: 1.679 mm centre to centre
+U21.1 to C26.1: 1.765 mm centre to centre
+U25.1 to C40.1: 1.578 mm centre to centre
+U25.5 to C41.1: 1.629 mm centre to centre
+U26.18 to C42.1: 1.710 mm centre to centre
+U7.23 to C19.1: 1.490 mm centre to centre
+U27.3 to C43.1: 1.804 mm centre to centre
+U27.2 to C44.1: 1.551 mm centre to centre
+U27.6 to C45.1: 1.302 mm centre to centre
+U28.1 to C46.1: 1.814 mm centre to centre
+U29.1 to C48.1: 1.826 mm centre to centre
+U31.1 to C49.1: 1.556 mm centre to centre
+U30.1 to C50.1: 1.654 mm centre to centre
+No intersection between four D2-to-U24 and Y3-to-U24 centre lines.
+K2.5 to RS2.1: 5.847 mm centre to centre
+65 x 55 mm, R3, 4 layers, 1.6 mm, 4 NPTH. Front CSI opening X44..49 Y35..55, R1.
+J3 ground to NPTH 0.2723 mm. J4/J5/J10 drills, J12 pattern and 0.575 mm SH anchor setback checked.
+43 harness contacts verified. J13.3 is sense, J13.1/.2/.9/.10 are NC.
+195 footprint origins and angles, 599 SMT lands and 73 through-hole joints checked.
+122 CSV pin rows and populated BOM checked. 172 model references, 9 project STEP files.
+Review settings include all 14 USB nets. Zero tracks or vias. No impedance verification.
