@@ -1,12 +1,33 @@
 # RePlug
 
-**Recover a microcontroller on a remote bench even when the firmware under test hangs.** A Raspberry Pi 4B builds or receives an image, flashes the target, controls its power cycle, and collects rail, USB and UART evidence. The RP2354A on RePlug owns the target supply. A separate USB debug probe can rewrite the target when its application stops responding.
+**Remotely recover a microcontroller, then check that it actually restarted from a cold state.** Draft D puts the proposed target SWD probe, UART bridge and power supervision on one RP2354A. The Pi 4B retains an independent recovery path. A detached USB host would use a separate management interface.
+
+[Draft D review](docs/pcb/draft/revD/README.md) · [繁體中文審查與接線](docs/pcb/draft/revD/README.zh-TW.md) · [Schematic](docs/pcb/draft/revD/schematic.pdf) · [PCB](docs/pcb/draft/revD/RePlug.kicad_pcb) · [1:1 fit](docs/pcb/draft/revD/fit-1to1.pdf)
+
+**Placement review only.** The 65 × 55 mm board has ten schematic sheets and 499 unconnected items. No hardware has been built. The control policy runs in a host test. Firmware, browser support, routed USB performance, thermal limits and physical fit remain unverified.
+
+[![RePlug Draft D nominal 3D model](docs/pcb/assembly/revD/kicad-perspective.jpg)](docs/pcb/assembly/revD/kicad-perspective.jpg)
+
+| Review | Start with |
+|---|---|
+| How do I wire a fitted Pico 2? | [Pico 2 harness](docs/pcb/assembly/revD/wiring-d.svg) · [Contacts](docs/pcb/draft/revD/harness.csv) |
+| Which source powers the DUT? | [Source selection, current limits and cold evidence](docs/pcb/draft/revD/engineering.md) |
+| What moves to USB? | [CMSIS-DAP, CDC, HID, I²C and C11 grant model](firmware/revD/README.md) |
+| What needs a quote or mechanical sample? | [Placement](docs/pcb/assembly/revD/placement.svg) · [Parts](docs/pcb/draft/revD/parts-review.csv) · [Cost basis](docs/pcb/draft/revD/engineering.md#5--cost-for-five-fully-assembled-boards) |
+
+J3 goes to one host. The controller requires either a powered Pi or J14. Use J16 to select the DUT feed with power removed. J13 pin 3 is a voltage sense input only. Keep 3.3 V I/O and one target harness. Never feed power into J4 or J8.
+
+<details>
+<summary>Draft C archive · external probe and earlier bench instructions</summary>
+
+The following material documents C. Use the guides above for D.
+
 
 [Draft C review](docs/pcb/draft/revC/README.md) · [交接前檢查](docs/pcb/design/handoff.zh-TW.md) · [Schematic](docs/pcb/draft/revC/schematic.pdf) · [PCB](docs/pcb/draft/revC/RePlug.kicad_pcb) · [Mechanical fit](docs/pcb/draft/revC/fit-1to1.pdf)
 
 **Draft C is unrouted.** It covers seven sheets, component placement and the 65 × 55 mm outline. No board has been built. The controller logic runs in a host test harness. The diagrams describe the proposed bench.
 
-## B · Direct wiring for this version
+## B · Draft C direct wiring
 
 [![Direct harness with Pi, RePlug, debug probe, keyed pins, power and data](docs/pcb/assembly/revC/wiring-b.svg)](docs/pcb/assembly/revC/wiring-b.svg)
 
@@ -38,3 +59,5 @@ The proposed cradle would carry each J6 and J7 pin straight through a matching f
 | What comes next? | [Detailed design handoff](docs/pcb/design/handoff.md) · [交接清單](docs/pcb/design/handoff.zh-TW.md) |
 
 This is a dedicated Pi 4B fixture. The shared ID bus and hub power policy preclude HAT and general-purpose USB hub compliance claims. [Draft A](docs/pcb/draft/revA/) and [Draft B](docs/pcb/draft/revB/) remain available for comparison.
+
+</details>

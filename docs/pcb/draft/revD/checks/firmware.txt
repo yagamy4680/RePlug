@@ -1,0 +1,24 @@
+ok   test_normal_cycle
+ok   test_bootsel_cycle
+ok   test_uf2_cancel_and_timeout
+ok   test_lease
+ok   test_lease_lost_while_starting
+ok   test_preflight
+ok   test_wrong_state_commands
+ok   test_uart
+ok   test_cycle_proof
+ok   test_off_window
+ok   test_reset_latch
+ok   test_direct
+ok   test_fault_from_every_state
+ok   test_relay_bound
+ok   test_old_measurements
+ok   test_reset_waits_for_relay
+ok   test_supply_faults
+ok   test_drain_faults
+ok   test_fault_reset
+ok   test_fault_beats_command
+ok   test_timer_wrap
+ok   test_transition_coverage
+ok   test_random
+23 tests passed, 17943351 checks

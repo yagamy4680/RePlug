@@ -1,0 +1,399 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [
+        {
+          "width": 0,
+          "gap": 0,
+          "via_gap": 0
+        },
+        {
+          "width": 0.18,
+          "gap": 0.18,
+          "via_gap": 0.18
+        },
+        {
+          "width": 0.2,
+          "gap": 0.2,
+          "via_gap": 0.2
+        }
+      ],
+      "drc_exclusions": [],
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.5,
+        "min_via_annular_width": 0.125,
+        "min_through_hole_diameter": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_hole_clearance": 0.25,
+        "min_copper_edge_clearance": 0.3,
+        "min_silk_clearance": 0.1,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.1
+      },
+      "track_widths": [
+        0,
+        0.15,
+        0.18,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0,
+          "drill": 0
+        },
+        {
+          "diameter": 0.5,
+          "drill": 0.25
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.8,
+          "drill": 0.4
+        }
+      ]
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "RePlug.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "meta": {
+      "version": 4
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "priority": 2147483647,
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.18,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.18,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "USB90",
+        "priority": 0,
+        "clearance": 0.15,
+        "track_width": 0.18,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.18,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.18,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "XTAL",
+        "priority": 1,
+        "clearance": 0.15,
+        "track_width": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.18,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.18,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Power5V",
+        "priority": 2,
+        "clearance": 0.15,
+        "track_width": 0.6,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.18,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.18,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Power3V3",
+        "priority": 3,
+        "clearance": 0.15,
+        "track_width": 0.35,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.18,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.18,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Core",
+        "priority": 4,
+        "clearance": 0.15,
+        "track_width": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.18,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.18,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Switch",
+        "priority": 5,
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.18,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.18,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "USB90",
+        "pattern": "UP_DM"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "UP_DP"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "P1_DM"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "P1_DP"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "MCU_DM"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "MCU_DP"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "P2_DM"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "P2_DP"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "DN_DM"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "DN_DP"
+      },
+      {
+        "netclass": "XTAL",
+        "pattern": "XIN"
+      },
+      {
+        "netclass": "XTAL",
+        "pattern": "XOUT"
+      },
+      {
+        "netclass": "XTAL",
+        "pattern": "XTAL_B"
+      },
+      {
+        "netclass": "XTAL",
+        "pattern": "HUB_XI"
+      },
+      {
+        "netclass": "XTAL",
+        "pattern": "HUB_XO"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "PI_5V"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "USB_5V"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "DUT_5V"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "LIMITED"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "SHUNT_H"
+      },
+      {
+        "netclass": "Power3V3",
+        "pattern": "CTRL_3V3"
+      },
+      {
+        "netclass": "Power3V3",
+        "pattern": "PI_3V3"
+      },
+      {
+        "netclass": "Power3V3",
+        "pattern": "SENS_3V3"
+      },
+      {
+        "netclass": "Power3V3",
+        "pattern": "HUB_3V3"
+      },
+      {
+        "netclass": "Core",
+        "pattern": "CORE_1V1"
+      },
+      {
+        "netclass": "Switch",
+        "pattern": "LX"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "P3_DP"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "P3_DM"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "AUX_DP"
+      },
+      {
+        "netclass": "USB90",
+        "pattern": "AUX_DM"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "EXT5"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "EXT_LIM"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "K2_FEED"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "SYS5"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "P3_5V"
+      }
+    ]
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "0fddd1ed-5417-5d24-b0bd-43d5c8692277",
+      "Host & identification"
+    ],
+    [
+      "ca5b9c7a-0f97-573d-b525-212d4f37b82a",
+      "Controller"
+    ],
+    [
+      "22fadacc-74fe-59a5-9c74-8a1ac479495b",
+      "Switched power"
+    ],
+    [
+      "8305e391-b22f-5b2a-8926-01d304cd59a8",
+      "DUT interfaces"
+    ],
+    [
+      "f188428b-e0c2-5799-8762-ffa434baf6fa",
+      "USB hub"
+    ],
+    [
+      "3eebabb2-d0bf-510a-a0d2-858aa0d1952d",
+      "Sensing and expansion"
+    ],
+    [
+      "81b43d41-ff1c-5c44-a8f0-a2b535fa5628",
+      "Host recovery"
+    ],
+    [
+      "96ea3aed-11f1-53a3-bc05-212528145465",
+      "Supply selection"
+    ],
+    [
+      "45e6ef5e-8d76-52d6-9639-15ac26e3f4e7",
+      "Target debug"
+    ],
+    [
+      "b40e7517-b543-5f2f-bde2-35cf60cf9432",
+      "Service USB"
+    ]
+  ],
+  "text_variables": {}
+}
